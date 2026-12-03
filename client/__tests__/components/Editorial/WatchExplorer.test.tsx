@@ -71,6 +71,21 @@ it("dismisses through Escape/cancel and the backdrop", () => {
   fireEvent.click(screen.getByRole("dialog"), { clientX: -10, clientY: -10 });
   expect(document.querySelector("iframe")).toBeNull();
 });
+it("keeps the same frozen player when refreshed selections become empty", () => {
+  const { rerender } = render(<WatchExplorer videos={watchVideos} />);
+  fireEvent.click(screen.getByRole("button", { name: "Play Chao Bing" }));
+  const player = document.querySelector("iframe");
+  rerender(<WatchExplorer videos={[]} />);
+  expect(screen.getByText("No videos available yet.")).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Chao Bing" })).toBeInTheDocument();
+  expect(document.querySelector("iframe")).toBe(player);
+  expect(document.body.style.overflow).toBe("hidden");
+  rerender(<WatchExplorer videos={[watchVideos[1]]} />);
+  expect(document.querySelector("iframe")).toBe(player);
+  fireEvent.click(screen.getByRole("button", { name: "Close video" }));
+  expect(document.querySelector("iframe")).toBeNull();
+  expect(document.body.style.overflow).toBe("");
+});
 it("keeps zero/one-video pages honest without automatic-motion controls", () => {
   const { rerender } = render(<WatchExplorer videos={[]} />);
   expect(screen.getByText("No videos available yet.")).toBeInTheDocument();

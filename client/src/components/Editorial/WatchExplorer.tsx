@@ -42,13 +42,13 @@ export default function WatchExplorer({ videos }: { videos: VideoItem[] }) {
     };
   }, [count]);
   const video = videos[clock.selectedIndex];
-  if (!video) return <p className={styles.empty}>No videos available yet.</p>;
   const copies =
     count > 1 ? Math.ceil(geometry.width / (count * geometry.pitch)) + 3 : 1;
   const offset =
     watchTrackOffset(clock.position, geometry.pitch, 102) -
     (count > 1 ? count * geometry.pitch : 0);
   const play = () => {
+    if (!video) return;
     setPlaying({ ...video });
     clock.setPauseReason("modal", true);
   };
@@ -56,7 +56,7 @@ export default function WatchExplorer({ videos }: { videos: VideoItem[] }) {
     setPlaying(null);
     clock.setPauseReason("modal", false);
   };
-  const duration = formatVideoDuration(video.durationSeconds);
+  const duration = formatVideoDuration(video?.durationSeconds ?? null);
   return (
     <section
       className={styles.explorer}
@@ -69,154 +69,161 @@ export default function WatchExplorer({ videos }: { videos: VideoItem[] }) {
           clock.setPauseReason("focus", false);
       }}
     >
-      <div
-        ref={strip}
-        className={styles.strip}
-        aria-label="Video selection"
-        onClickCapture={(event) => {
-          if (didSwipe.current) {
-            event.preventDefault();
-            event.stopPropagation();
-            didSwipe.current = false;
-          }
-        }}
-        onClick={(event) => {
-          if (!(event.target instanceof Element)) return;
-          const item = event.target.closest<HTMLElement>("[data-video-index]");
-          if (item && strip.current?.contains(item))
-            clock.select(Number(item.dataset.videoIndex));
-        }}
-        onPointerDown={(event) => {
-          didSwipe.current = false;
-          if (event.pointerType === "touch") swipe.current = event.clientX;
-        }}
-        onPointerUp={(event) => {
-          if (swipe.current === null) return;
-          const delta = event.clientX - swipe.current;
-          swipe.current = null;
-          if (Math.abs(delta) > 40) {
-            didSwipe.current = true;
-            clock.step(delta < 0 ? 1 : -1);
-          }
-        }}
-        onPointerCancel={() => {
-          swipe.current = null;
-        }}
-      >
-        <div
-          className={styles.track}
-          style={{ transform: `translate3d(${offset}px,0,0)` }}
-          data-watch-position={clock.position}
-        >
-          {Array.from({ length: copies }, (_, copy) =>
-            videos.map((item, index) => {
-              const accessible = copy === (count > 1 ? 1 : 0);
-              if (!accessible)
-                return (
-                  <div
-                    key={`${copy}:${item._id}`}
-                    aria-hidden="true"
-                    data-video-index={index}
-                    className={styles.thumbnailButton}
-                    data-selected={index === clock.selectedIndex}
-                  >
-                    <VideoThumbnail video={item} decorative sizes="248px" />
-                    {index !== clock.selectedIndex && (
-                      <span className={styles.thumbnailTint} />
-                    )}
-                  </div>
-                );
-              return (
+      {video ? (
+        <>
+          <div
+            ref={strip}
+            className={styles.strip}
+            aria-label="Video selection"
+            onClickCapture={(event) => {
+              if (didSwipe.current) {
+                event.preventDefault();
+                event.stopPropagation();
+                didSwipe.current = false;
+              }
+            }}
+            onClick={(event) => {
+              if (!(event.target instanceof Element)) return;
+              const item =
+                event.target.closest<HTMLElement>("[data-video-index]");
+              if (item && strip.current?.contains(item))
+                clock.select(Number(item.dataset.videoIndex));
+            }}
+            onPointerDown={(event) => {
+              didSwipe.current = false;
+              if (event.pointerType === "touch") swipe.current = event.clientX;
+            }}
+            onPointerUp={(event) => {
+              if (swipe.current === null) return;
+              const delta = event.clientX - swipe.current;
+              swipe.current = null;
+              if (Math.abs(delta) > 40) {
+                didSwipe.current = true;
+                clock.step(delta < 0 ? 1 : -1);
+              }
+            }}
+            onPointerCancel={() => {
+              swipe.current = null;
+            }}
+          >
+            <div
+              className={styles.track}
+              style={{ transform: `translate3d(${offset}px,0,0)` }}
+              data-watch-position={clock.position}
+            >
+              {Array.from({ length: copies }, (_, copy) =>
+                videos.map((item, index) => {
+                  const accessible = copy === (count > 1 ? 1 : 0);
+                  if (!accessible)
+                    return (
+                      <div
+                        key={`${copy}:${item._id}`}
+                        aria-hidden="true"
+                        data-video-index={index}
+                        className={styles.thumbnailButton}
+                        data-selected={index === clock.selectedIndex}
+                      >
+                        <VideoThumbnail video={item} decorative sizes="248px" />
+                        {index !== clock.selectedIndex && (
+                          <span className={styles.thumbnailTint} />
+                        )}
+                      </div>
+                    );
+                  return (
+                    <button
+                      key={`${copy}:${item._id}`}
+                      ref={accessible && index === 0 ? first : undefined}
+                      type="button"
+                      className={styles.thumbnailButton}
+                      aria-label={`Select video: ${item.title}`}
+                      aria-hidden={!accessible || undefined}
+                      tabIndex={accessible ? 0 : -1}
+                      aria-pressed={
+                        accessible ? index === clock.selectedIndex : undefined
+                      }
+                      data-selected={index === clock.selectedIndex}
+                      onFocus={() => clock.select(index)}
+                      onClick={() => clock.select(index)}
+                    >
+                      <VideoThumbnail video={item} decorative sizes="248px" />
+                      {index !== clock.selectedIndex && (
+                        <span className={styles.thumbnailTint} />
+                      )}
+                    </button>
+                  );
+                }),
+              )}
+            </div>
+            <span className={styles.playhead} aria-hidden="true" />
+            {count > 1 && (
+              <div className={styles.stripControls}>
                 <button
-                  key={`${copy}:${item._id}`}
-                  ref={accessible && index === 0 ? first : undefined}
                   type="button"
-                  className={styles.thumbnailButton}
-                  aria-label={`Select video: ${item.title}`}
-                  aria-hidden={!accessible || undefined}
-                  tabIndex={accessible ? 0 : -1}
-                  aria-pressed={
-                    accessible ? index === clock.selectedIndex : undefined
+                  onClick={clock.toggleUserPause}
+                  aria-label={
+                    clock.userPaused
+                      ? "Resume automatic selection"
+                      : "Pause automatic selection"
                   }
-                  data-selected={index === clock.selectedIndex}
-                  onFocus={() => clock.select(index)}
-                  onClick={() => clock.select(index)}
+                  aria-pressed={clock.userPaused}
                 >
-                  <VideoThumbnail video={item} decorative sizes="248px" />
-                  {index !== clock.selectedIndex && (
-                    <span className={styles.thumbnailTint} />
+                  {clock.userPaused ? (
+                    <span className={styles.resumeIcon} aria-hidden="true" />
+                  ) : (
+                    <span className={styles.pauseIcon} aria-hidden="true" />
                   )}
                 </button>
-              );
-            }),
-          )}
-        </div>
-        <span className={styles.playhead} aria-hidden="true" />
-        {count > 1 && (
-          <div className={styles.stripControls}>
-            <button
-              type="button"
-              onClick={clock.toggleUserPause}
-              aria-label={
-                clock.userPaused
-                  ? "Resume automatic selection"
-                  : "Pause automatic selection"
-              }
-              aria-pressed={clock.userPaused}
-            >
-              {clock.userPaused ? (
-                <span className={styles.resumeIcon} aria-hidden="true" />
-              ) : (
-                <span className={styles.pauseIcon} aria-hidden="true" />
-              )}
-            </button>
-            <button
-              type="button"
-              aria-label="Previous video"
-              onClick={() => clock.step(-1)}
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              aria-label="Next video"
-              onClick={() => clock.step(1)}
-            >
-              →
-            </button>
+                <button
+                  type="button"
+                  aria-label="Previous video"
+                  onClick={() => clock.step(-1)}
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next video"
+                  onClick={() => clock.step(1)}
+                >
+                  →
+                </button>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      <div className={styles.metadata}>
-        <div className={styles.titlebar}>
-          <div className={styles.titleGroup}>
-            <button
-              type="button"
-              className={styles.playButton}
-              aria-label={`Play ${video.title}`}
-              onClick={play}
-            >
-              <span aria-hidden="true" />
-            </button>
-            <h2>{video.title}</h2>
+          <div className={styles.metadata}>
+            <div className={styles.titlebar}>
+              <div className={styles.titleGroup}>
+                <button
+                  type="button"
+                  className={styles.playButton}
+                  aria-label={`Play ${video.title}`}
+                  onClick={play}
+                >
+                  <span aria-hidden="true" />
+                </button>
+                <h2>{video.title}</h2>
+              </div>
+              {duration && <span className={styles.duration}>{duration}</span>}
+            </div>
+            {video.description && (
+              <p className={styles.description}>{video.description}</p>
+            )}
           </div>
-          {duration && <span className={styles.duration}>{duration}</span>}
-        </div>
-        {video.description && (
-          <p className={styles.description}>{video.description}</p>
-        )}
-      </div>
-      <button
-        type="button"
-        className={styles.largePreview}
-        aria-label={`Open video: ${video.title}`}
-        onClick={play}
-      >
-        <VideoThumbnail video={video} decorative />
-        {video.thumbnail?.credits && (
-          <span className={styles.credits}>{video.thumbnail.credits}</span>
-        )}
-      </button>
+          <button
+            type="button"
+            className={styles.largePreview}
+            aria-label={`Open video: ${video.title}`}
+            onClick={play}
+          >
+            <VideoThumbnail video={video} decorative />
+            {video.thumbnail?.credits && (
+              <span className={styles.credits}>{video.thumbnail.credits}</span>
+            )}
+          </button>
+        </>
+      ) : (
+        <p className={styles.empty}>No videos available yet.</p>
+      )}
       {playing && <VideoDialog video={playing} onClose={close} />}
     </section>
   );
