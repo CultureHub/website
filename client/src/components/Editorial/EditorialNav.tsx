@@ -7,30 +7,36 @@ import styles from "./editorial.module.css";
 
 export default function EditorialNav({ mode }: { mode: EditorialMode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const transition = useRef<{
+    to: EditorialMode;
+    from: EditorialMode | null;
+  } | null>(null);
   const history = useEditorialNavigationHistory();
   const offset = (value: EditorialMode) =>
     `translateX(${value === "watch" ? -116 : 0}px)`;
   useLayoutEffect(() => {
-    const previous = history?.read();
+    // Retain the source through Strict Mode setup/cleanup replay. The route's
+    // declarative transform stays authoritative; cancellation cannot strand it.
+    const previous =
+      transition.current?.to === mode
+        ? transition.current.from
+        : (history?.read() ?? null);
+    transition.current = { to: mode, from: previous };
     history?.record(mode);
     const node = ref.current;
     if (
       !node ||
+      !node.animate ||
       !previous ||
       previous === mode ||
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
     )
       return;
-    node.style.transition = "none";
-    node.style.transform = offset(previous);
-    node.dataset.visualMode = previous;
-    node.getBoundingClientRect();
-    const frame = requestAnimationFrame(() => {
-      node.style.transition = "";
-      node.style.transform = offset(mode);
-      node.dataset.visualMode = mode;
-    });
-    return () => cancelAnimationFrame(frame);
+    const animation = node.animate(
+      [{ transform: offset(previous) }, { transform: offset(mode) }],
+      { duration: 300, easing: "ease-in-out" },
+    );
+    return () => animation.cancel();
   }, [mode, history]);
   return (
     <nav

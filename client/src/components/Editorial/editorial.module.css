@@ -27,7 +27,6 @@
   width: max-content;
   height: 33px;
   pointer-events: none;
-  transition: transform 300ms ease-in-out;
 }
 .navTrack > span {
   flex: 0 0 100px;
