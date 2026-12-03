@@ -36,7 +36,10 @@ export default function VideoDialog({
       ref={ref}
       aria-labelledby={titleId}
       className={styles.dialog}
-      onClose={onClose}
+      onClose={(event) => {
+        // A cleanup close can arrive after Strict Mode has reopened the dialog.
+        if (!event.currentTarget.open) onClose();
+      }}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

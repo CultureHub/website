@@ -39,8 +39,22 @@ port **3000** for browser filtering checks: other origins may be rejected by the
 project's existing Sanity CORS settings. Shared content-only helpers live in
 `../shared/editorial`, so Turbopack's source root is the repository root.
 
-Watch/input integration is deferred; the Read header does not link to a nonexistent
-Watch page. Miller Text retains the existing Georgia fallback until licensed font
+`/watch` renders the ordered video references selected in Sanity's **Watch Page**.
+Each video uses a manually entered YouTube ID/title, optional description/duration,
+and independent thumbnail upload. No YouTube plugin or API key is needed. An upload
+is preferred over the YouTube thumbnail; empty selections do not invent videos.
+
+The strip moves left below a fixed playhead using one synchronized clock. Automatic
+selection pauses for hover, keyboard focus, hidden tabs, open playback, or user pause.
+Reduced motion starts paused; thumbnails and previous/next controls remain usable.
+Playback mounts only after activation, requests autoplay, and stops when closed or
+the route is left. Browser autoplay restrictions may still require pressing Play.
+
+The Read/Watch switch slides 116px in 300ms; the strip advances one thumbnail per
+6 seconds. These timings are provisional: Figma component geometry was available,
+but the playable prototype requires a login blocked in the automated browser.
+
+Miller Text retains the existing Georgia fallback until licensed font
 files are provided. No content seeding, production publishing, or deployment is
 part of local verification; in particular, do not run `seed:articles`.
 

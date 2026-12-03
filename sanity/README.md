@@ -49,7 +49,20 @@ The configured dataset is **production**: local development does not authorize c
 publishing content. Use an explicitly approved test dataset for live editor validation.
 Do not run the frontend `seed:articles` script—it deletes existing article documents.
 
-Watch and its YouTube input integration are deferred pending a compatible plugin decision.
+### Watch videos
+
+Create reusable **Video** documents with a title and the 11-character YouTube video
+ID (not the full URL). Description and duration in seconds are optional; for 35:19,
+enter 2119 seconds. Upload a thumbnail independently, including alt text and optional
+crop/hotspot/credits, or leave it empty to use the YouTube thumbnail. There is no
+plugin, API key, metadata import, or automatic channel synchronization.
+
+Open **Watch Page**, select the desired videos, and drag references into order.
+Only valid published selections appear on `/watch`; other Video documents remain
+unlisted. Publishing a page cannot publish its referenced video drafts automatically.
+An empty selection shows an empty state, not placeholder videos. Public fetches use
+the existing 30-second revalidation interval. Live authoring/publishing still needs
+explicit authorization for a safe dataset; do not use import or seed scripts to test.
 
 ### Deploying
 
