@@ -1,7 +1,8 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import WatchExplorer from "@/components/Editorial/WatchExplorer";
 import { makeVideo, watchVideos } from "../../fixtures/watch";
 jest.mock("@/sanity/url", () => ({ urlFor: () => null }));
+afterEach(() => jest.restoreAllMocks());
 beforeEach(() => {
   HTMLDialogElement.prototype.showModal = function () {
     this.setAttribute("open", "");
@@ -121,3 +122,62 @@ it("brings a keyboard-focused thumbnail under the playhead and supports a touch 
     screen.getByRole("heading", { name: "Shared spaces" }),
   ).toBeInTheDocument();
 });
+
+it.each(["strip", "play", "preview"])(
+  "pauses only the %s hover target, not surrounding metadata, and preserves user pause",
+  (target) => {
+    const frames = new Map<number, FrameRequestCallback>();
+    let frameId = 0;
+    jest.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
+      frames.set(++frameId, cb);
+      return frameId;
+    });
+    jest.spyOn(window, "cancelAnimationFrame").mockImplementation((id) => {
+      frames.delete(id);
+    });
+    const tick = (now: number) =>
+      act(() => {
+        const callbacks = [...frames.values()];
+        frames.clear();
+        callbacks.forEach((cb) => cb(now));
+      });
+    render(<WatchExplorer videos={watchVideos} />);
+    const position = () =>
+      Number(
+        document.querySelector<HTMLElement>("[data-watch-position]")!.dataset
+          .watchPosition,
+      );
+    const description = screen.getByText(watchVideos[0].description);
+    fireEvent.mouseEnter(description);
+    tick(0);
+    tick(3000);
+    expect(position()).toBe(0.5);
+    fireEvent.mouseLeave(description);
+    const area =
+      target === "strip"
+        ? screen.getByLabelText("Video selection")
+        : screen.getByRole("button", {
+            name:
+              target === "play" ? "Play Chao Bing" : "Open video: Chao Bing",
+          });
+    fireEvent.mouseEnter(area);
+    tick(6000);
+    tick(9000);
+    expect(position()).toBe(0.5);
+    fireEvent.mouseLeave(area);
+    tick(12000);
+    tick(15000);
+    expect(position()).toBe(1);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Pause automatic selection" }),
+    );
+    fireEvent.mouseEnter(area);
+    fireEvent.mouseLeave(area);
+    tick(18000);
+    tick(21000);
+    expect(position()).toBe(1);
+    expect(
+      screen.getByRole("button", { name: "Resume automatic selection" }),
+    ).toBeInTheDocument();
+  },
+);

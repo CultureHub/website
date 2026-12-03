@@ -61,8 +61,6 @@ export default function WatchExplorer({ videos }: { videos: VideoItem[] }) {
     <section
       className={styles.explorer}
       aria-label="Watch videos"
-      onMouseEnter={() => clock.setPauseReason("hover", true)}
-      onMouseLeave={() => clock.setPauseReason("hover", false)}
       onFocusCapture={() => clock.setPauseReason("focus", true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget))
@@ -75,6 +73,8 @@ export default function WatchExplorer({ videos }: { videos: VideoItem[] }) {
             ref={strip}
             className={styles.strip}
             aria-label="Video selection"
+            onMouseEnter={() => clock.setPauseReason("hover", true)}
+            onMouseLeave={() => clock.setPauseReason("hover", false)}
             onClickCapture={(event) => {
               if (didSwipe.current) {
                 event.preventDefault();
@@ -197,6 +197,8 @@ export default function WatchExplorer({ videos }: { videos: VideoItem[] }) {
                   type="button"
                   className={styles.playButton}
                   aria-label={`Play ${video.title}`}
+                  onMouseEnter={() => clock.setPauseReason("hover", true)}
+                  onMouseLeave={() => clock.setPauseReason("hover", false)}
                   onClick={play}
                 >
                   <span aria-hidden="true" />
@@ -213,6 +215,8 @@ export default function WatchExplorer({ videos }: { videos: VideoItem[] }) {
             type="button"
             className={styles.largePreview}
             aria-label={`Open video: ${video.title}`}
+            onMouseEnter={() => clock.setPauseReason("hover", true)}
+            onMouseLeave={() => clock.setPauseReason("hover", false)}
             onClick={play}
           >
             <VideoThumbnail video={video} decorative />
