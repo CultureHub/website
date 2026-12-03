@@ -57,14 +57,26 @@ export default function VideoDialog({
       }}
     >
       <div className={styles.dialogHeading}>
-        <h2 id={titleId}>{video.title}</h2>
+        <div className={styles.dialogTitle}>
+          <span className={styles.dialogPlayIcon} aria-hidden="true" />
+          <h2 id={titleId}>
+            <a
+              href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Watch on YouTube"
+            >
+              {video.title}
+            </a>
+          </h2>
+        </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close video"
           autoFocus
         >
-          Close ×
+          ×
         </button>
       </div>
       <div className={styles.player}>
@@ -76,13 +88,6 @@ export default function VideoDialog({
           referrerPolicy="strict-origin-when-cross-origin"
         />
       </div>
-      <a
-        href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Watch on YouTube ↗
-      </a>
     </dialog>
   );
 }
