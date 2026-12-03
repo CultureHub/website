@@ -1,0 +1,264 @@
+.explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  padding-bottom: 36px;
+  background: #0a0018;
+  color: #ccf1ff;
+}
+.strip {
+  position: relative;
+  width: 100%;
+  height: 164px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.track {
+  display: flex;
+  width: max-content;
+  height: 164px;
+  will-change: transform;
+}
+.thumbnailButton {
+  position: relative;
+  flex: 0 0 248px;
+  width: 248px;
+  height: 164px;
+  border: 1px solid #f2fbfd;
+  border-right: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+.thumbnailButton[data-selected="true"] {
+  box-shadow:
+    inset 0 4px 10px rgb(255 255 255 / 50%),
+    0 4px 15.3px rgb(255 255 255 / 60%);
+  z-index: 1;
+}
+.thumbnailImage {
+  object-fit: cover;
+}
+.thumbnailTint {
+  position: absolute;
+  inset: 0;
+  background: rgb(204 241 255 / 50%);
+  pointer-events: none;
+}
+.thumbnailFallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #221438, #49335f);
+}
+.playhead {
+  position: absolute;
+  left: 102px;
+  top: 0;
+  width: 4px;
+  height: 164px;
+  background: #ccf1ff;
+  box-shadow: 0 0 10px #f2fbfd;
+  pointer-events: none;
+  z-index: 2;
+}
+.stripControls {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  z-index: 3;
+  background: rgb(10 0 24 / 85%);
+  padding: 4px;
+}
+.stripControls button {
+  display: grid;
+  place-items: center;
+  min-width: 35px;
+  min-height: 35px;
+  font-size: 28px;
+  cursor: pointer;
+}
+.pauseIcon {
+  display: block;
+  width: 23px;
+  height: 27px;
+  border-inline: 7px solid #f2fbfd;
+}
+.resumeIcon {
+  width: 0;
+  height: 0;
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  border-left: 20px solid #f2fbfd;
+}
+.metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-inline: 24px;
+}
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 66px;
+}
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+.titleGroup h2 {
+  font-family: var(--font-milling);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.playButton {
+  flex-shrink: 0;
+  width: 34px;
+  height: 46px;
+  cursor: pointer;
+}
+.playButton span {
+  display: block;
+  width: 0;
+  height: 0;
+  border-block: 23px solid transparent;
+  border-left: 34px solid #ccf1ff;
+}
+.duration {
+  font-size: 24px;
+  font-weight: 100;
+  white-space: nowrap;
+}
+.description {
+  max-width: 592px;
+  font-size: 24px;
+  font-weight: 100;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.largePreview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 615px;
+  border: 1px solid #ccf1ff;
+  cursor: pointer;
+  overflow: hidden;
+}
+.credits {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgb(10 0 24 / 80%);
+  padding: 4px 8px;
+  font-size: 14px;
+}
+.empty {
+  background: #0a0018;
+  color: #ccf1ff;
+  padding: 64px 24px;
+  min-height: 360px;
+  font-size: 24px;
+  font-weight: 100;
+}
+.explorer button:focus-visible,
+.dialog button:focus-visible,
+.dialog a:focus-visible {
+  outline: 3px solid #ccf1ff;
+  outline-offset: -4px;
+}
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: 1040px;
+  width: calc(100% - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  border: 1px solid #ccf1ff;
+  padding: 24px;
+  background: #0a0018;
+  color: #ccf1ff;
+}
+.dialog::backdrop {
+  background: rgb(10 0 24 / 88%);
+}
+.dialogHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.dialogHeading h2 {
+  font-size: 28px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.dialogHeading button {
+  padding: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+}
+.player iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.dialog > a {
+  display: inline-block;
+  margin-top: 16px;
+  text-decoration: underline;
+}
+@media (max-width: 767px) {
+  .explorer {
+    gap: 0;
+    padding-bottom: 32px;
+  }
+  .metadata {
+    padding: 32px 24px;
+    gap: 24px;
+  }
+  .titlebar {
+    gap: 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .titleGroup {
+    gap: 18px;
+    max-width: 100%;
+  }
+  .duration {
+    margin-left: auto;
+  }
+  .stripControls {
+    right: 16px;
+    gap: 4px;
+  }
+  .dialog {
+    width: calc(100% - 24px);
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    will-change: auto;
+  }
+}

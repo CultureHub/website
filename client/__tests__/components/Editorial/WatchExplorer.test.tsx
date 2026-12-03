@@ -1,0 +1,108 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import WatchExplorer from "@/components/Editorial/WatchExplorer";
+import { makeVideo, watchVideos } from "../../fixtures/watch";
+jest.mock("@/sanity/url", () => ({ urlFor: () => null }));
+beforeEach(() => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute("open", "");
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute("open");
+  };
+});
+it("renders exactly one accessible selector per real video and selects/steps with synchronized metadata", () => {
+  render(<WatchExplorer videos={watchVideos} />);
+  expect(
+    screen.getAllByRole("button", { name: /^Select video:/ }),
+  ).toHaveLength(3);
+  expect(
+    screen.getByRole("heading", { name: "Chao Bing" }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("0:35:19")).toBeInTheDocument();
+  expect(document.querySelector("iframe")).toBeNull();
+  fireEvent.click(
+    screen.getByRole("button", { name: "Select video: Shared spaces" }),
+  );
+  expect(
+    screen.getByRole("heading", { name: "Shared spaces" }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Next video" }));
+  expect(
+    screen.getByRole("heading", { name: "Chao Bing" }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Previous video" }));
+  expect(
+    screen.getByRole("heading", { name: "Shared spaces" }),
+  ).toBeInTheDocument();
+});
+it("mounts playback only on activation, freezes the chosen video, then tears it down", () => {
+  const { rerender, unmount } = render(<WatchExplorer videos={watchVideos} />);
+  fireEvent.click(screen.getByRole("button", { name: "Play Chao Bing" }));
+  expect(screen.getByRole("dialog", { name: "Chao Bing" })).toBeInTheDocument();
+  expect(document.querySelector("iframe")).toHaveAttribute(
+    "src",
+    "https://www.youtube-nocookie.com/embed/M7lc1UVf-VE?autoplay=1&playsinline=1&rel=0",
+  );
+  expect(document.body.style.overflow).toBe("hidden");
+  rerender(<WatchExplorer videos={[watchVideos[1]]} />);
+  expect(document.querySelector("iframe")).toHaveAttribute(
+    "title",
+    "Chao Bing",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Close video" }));
+  expect(document.querySelector("iframe")).toBeNull();
+  expect(document.body.style.overflow).toBe("");
+  fireEvent.click(
+    screen.getByRole("button", { name: "Play Remote performances" }),
+  );
+  unmount();
+  expect(document.querySelector("iframe")).toBeNull();
+  expect(document.body.style.overflow).toBe("");
+});
+it("dismisses through Escape/cancel and the backdrop", () => {
+  render(<WatchExplorer videos={watchVideos} />);
+  fireEvent.click(screen.getByRole("button", { name: "Play Chao Bing" }));
+  fireEvent(
+    screen.getByRole("dialog"),
+    new Event("cancel", { bubbles: true, cancelable: true }),
+  );
+  expect(document.querySelector("iframe")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Play Chao Bing" }));
+  fireEvent.click(screen.getByRole("dialog"), { clientX: -10, clientY: -10 });
+  expect(document.querySelector("iframe")).toBeNull();
+});
+it("keeps zero/one-video pages honest without automatic-motion controls", () => {
+  const { rerender } = render(<WatchExplorer videos={[]} />);
+  expect(screen.getByText("No videos available yet.")).toBeInTheDocument();
+  expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  rerender(<WatchExplorer videos={[makeVideo()]} />);
+  expect(
+    screen.getByRole("button", { name: "Play Chao Bing" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: "Next video" }),
+  ).not.toBeInTheDocument();
+});
+
+it("brings a keyboard-focused thumbnail under the playhead and supports a touch swipe", () => {
+  render(<WatchExplorer videos={watchVideos} />);
+  fireEvent.focus(
+    screen.getByRole("button", { name: "Select video: Remote performances" }),
+  );
+  expect(
+    screen.getByRole("heading", { name: "Remote performances" }),
+  ).toBeInTheDocument();
+  const strip = screen.getByLabelText("Video selection");
+  const start = new MouseEvent("pointerdown", { bubbles: true, clientX: 300 });
+  Object.defineProperty(start, "pointerType", { value: "touch" });
+  const end = new MouseEvent("pointerup", { bubbles: true, clientX: 100 });
+  Object.defineProperty(end, "pointerType", { value: "touch" });
+  fireEvent(strip, start);
+  fireEvent(strip, end);
+  fireEvent.click(
+    screen.getByRole("button", { name: "Select video: Chao Bing" }),
+  );
+  expect(
+    screen.getByRole("heading", { name: "Shared spaces" }),
+  ).toBeInTheDocument();
+});
