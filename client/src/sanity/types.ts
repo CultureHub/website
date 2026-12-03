@@ -256,6 +256,64 @@ export type ArticleText = {
   >;
 };
 
+export type VideoReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "video";
+};
+
+export type WatchPage = {
+  _id: string;
+  _type: "watchPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  heading?: string;
+  videos?: Array<
+    {
+      _key: string;
+    } & VideoReference
+  >;
+};
+
+export type Video = {
+  _id: string;
+  _type: "video";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  youtubeId: string;
+  description?: string;
+  durationSeconds?: number;
+  thumbnail?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    credits?: string;
+    _type: "image";
+  };
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
 export type ArticleReference = {
   _ref: string;
   _type: "reference";
@@ -377,22 +435,6 @@ export type Article = {
       _key: string;
     } & ArticleReference
   >;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
 };
 
 export type Slug = {
@@ -1349,12 +1391,15 @@ export type AllSanitySchemaTypes =
   | ArticleImage
   | PullQuote
   | ArticleText
+  | VideoReference
+  | WatchPage
+  | Video
+  | SanityImageCrop
+  | SanityImageHotspot
   | ArticleReference
   | FeaturedArticle
   | ReadPage
   | Article
-  | SanityImageCrop
-  | SanityImageHotspot
   | Slug
   | ProgramReference
   | ArtistReference
@@ -1377,6 +1422,27 @@ export type AllSanitySchemaTypes =
   | SanityAssetSourceData
   | SanityImageAsset
   | Geopoint;
+
+// Source: ../client/src/sanity/queries.ts
+// Variable: getWatchPageQuery
+// Query: *[_type == "watchPage" && _id == "watchPage"][0]{    heading, videos[]->{_id, title, youtubeId, description, durationSeconds,      thumbnail{asset, hotspot, crop, alt, credits}}  }
+export type GetWatchPageQueryResult = {
+  heading: string | null;
+  videos: Array<{
+    _id: string;
+    title: string;
+    youtubeId: string;
+    description: string | null;
+    durationSeconds: number | null;
+    thumbnail: {
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      alt: string;
+      credits: string | null;
+    } | null;
+  }> | null;
+} | null;
 
 // Source: ../client/src/sanity/queries.ts
 // Variable: getReadPageQuery
@@ -3599,6 +3665,7 @@ export type GetArticleBySlugQueryResult = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
+    '*[_type == "watchPage" && _id == "watchPage"][0]{\n    heading, videos[]->{_id, title, youtubeId, description, durationSeconds,\n      thumbnail{asset, hotspot, crop, alt, credits}}\n  }': GetWatchPageQueryResult;
     '*[_type == "readPage" && _id == "readPage"][0]{\n    heading, articleIndexTitle,\n    featuredArticles[]{\n      _key, previewMode, previewWordCount,\n      article->{\n        _id, title, "slug": slug.current, publishDate, articleType, byline,\n        "authorName": author.name,\n        heroImage { asset, hotspot, crop, alt, credits },\n        content[_type in ["articleText", "imageText"]]{_type, text}\n      }\n    }\n  }': GetReadPageQueryResult;
     '*[\n    _type == "article" && defined(slug.current) && slug.current != "" &&\n    defined(title) && defined(publishDate) && !(_id in $excludedIds)\n  ] | order(publishDate desc, _id asc){\n    _id, title, "slug": slug.current, publishDate, articleType, byline,\n    "authorName": author.name,\n    heroImage { asset, hotspot, crop, alt, credits }\n  }': GetArticleIndexQueryResult;
     '*[_type == "artist" && slug.current == $slug]{\n    ...,\n    "program": program->{ _id, title, slug, shortLabel },\n    projects[]->{\n      ...\n    }\n  }[0]': GetArtistsBySlugQueryResult;

@@ -3,6 +3,19 @@ import { defineQuery } from "next-sanity";
 
 const options = { next: { revalidate: 30 } };
 
+export function getWatchPage() {
+  const getWatchPageQuery =
+    defineQuery(`*[_type == "watchPage" && _id == "watchPage"][0]{
+    heading, videos[]->{_id, title, youtubeId, description, durationSeconds,
+      thumbnail{asset, hotspot, crop, alt, credits}}
+  }`);
+  return client.fetch(
+    getWatchPageQuery,
+    {},
+    { ...options, perspective: "published" },
+  );
+}
+
 export function getReadPage() {
   const getReadPageQuery =
     defineQuery(`*[_type == "readPage" && _id == "readPage"][0]{

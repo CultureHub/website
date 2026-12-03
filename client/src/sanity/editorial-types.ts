@@ -27,3 +27,13 @@ export type ReadData = {
   featured: FeaturedArticle[];
   articles: ArticleSummary[];
 };
+
+export type VideoItem = {
+  _id: string;
+  title: string;
+  youtubeId: string;
+  description: string;
+  durationSeconds: number | null;
+  thumbnail: EditorialImage | null;
+};
+export type WatchData = { heading: string; videos: VideoItem[] };

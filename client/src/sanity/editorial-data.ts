@@ -1,13 +1,47 @@
 // Server route assembly: pass only the normalized records to client components.
-import { getArticleIndex, getReadPage } from "@/sanity/queries";
+import { getArticleIndex, getReadPage, getWatchPage } from "@/sanity/queries";
 import type { GetArticleIndexQueryResult } from "@/sanity/types";
 import type {
   ArticleSummary,
   FeaturedArticle,
   ReadData,
+  VideoItem,
+  WatchData,
 } from "@/sanity/editorial-types";
 import { articleYear } from "@/util/editorial";
-import { openingText, truncateWords } from "../../../shared/editorial/content";
+import {
+  openingText,
+  truncateWords,
+  isYoutubeId,
+} from "../../../shared/editorial/content";
+
+export async function getWatchData(): Promise<WatchData> {
+  const page = await getWatchPage();
+  const ids = new Set<string>();
+  const videos: VideoItem[] = [];
+  for (const video of page?.videos ?? []) {
+    if (
+      !video ||
+      video._id.startsWith("drafts.") ||
+      ids.has(video._id) ||
+      !video.title?.trim() ||
+      !isYoutubeId(video.youtubeId)
+    )
+      continue;
+    ids.add(video._id);
+    const n = video.durationSeconds;
+    videos.push({
+      _id: video._id,
+      title: video.title.trim(),
+      youtubeId: video.youtubeId,
+      description: video.description?.trim() ?? "",
+      durationSeconds:
+        typeof n === "number" && Number.isInteger(n) && n >= 0 ? n : null,
+      thumbnail: video.thumbnail?.asset?._ref ? video.thumbnail : null,
+    });
+  }
+  return { heading: page?.heading?.trim() || "Editorial", videos };
+}
 
 function summary(
   source: GetArticleIndexQueryResult[number] | null | undefined,

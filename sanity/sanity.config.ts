@@ -15,13 +15,14 @@ export default defineConfig({
 
   document: {
     actions: (previous, context) =>
-      context.schemaType === 'readPage'
+      ['readPage', 'watchPage'].includes(context.schemaType)
         ? previous.filter((action) => action.action !== 'duplicate')
         : previous,
   },
 
   schema: {
     types: schemaTypes,
-    templates: (previous) => previous.filter((template) => template.schemaType !== 'readPage'),
+    templates: (previous) =>
+      previous.filter((template) => !['readPage', 'watchPage'].includes(template.schemaType)),
   },
 })

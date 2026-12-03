@@ -9,6 +9,8 @@ import {festivalType} from './festivalType'
 import {articleType} from './articleType'
 import {qaType, articleBlockTypes} from './articleBlocks'
 import {readPageType, featuredArticleType} from './readPageType'
+import {videoType} from './videoType'
+import {watchPageType} from './watchPageType'
 
 export const schemaTypes = [
   projectType,
@@ -22,6 +24,8 @@ export const schemaTypes = [
   articleType,
   readPageType,
   featuredArticleType,
+  videoType,
+  watchPageType,
   ...articleBlockTypes,
   qaType,
 ]
