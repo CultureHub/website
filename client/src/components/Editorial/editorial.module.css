@@ -5,10 +5,11 @@
   justify-content: space-between;
   gap: 24px;
   padding: 32px 24px;
+  background: var(--color-ch-lite);
 }
 
 .editorialNav {
-  display: flex;
+  position: relative;
   flex-shrink: 0;
   gap: 16px;
   width: 232px;
@@ -20,25 +21,66 @@
   line-height: 25px;
 }
 
-.editorialNav > * {
+.navTrack {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  height: 33px;
+  pointer-events: none;
+  transition: transform 300ms ease-in-out;
+}
+.navTrack > span {
   flex: 0 0 100px;
+  width: 100px;
   padding: 4px 10px;
   text-align: center;
 }
 
-.activeRead {
+.readCell {
   background: var(--color-ch-read-lilac);
   outline: 1px solid var(--color-ch-midnite);
   box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
 }
 
-.activeRead:focus-visible {
+.editorialNav a {
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 33px;
+}
+.editorialNav a:focus-visible {
   outline: 2px solid var(--color-ch-midnite);
   outline-offset: -3px;
 }
-.unavailableWatch {
-  opacity: 0.6;
-  cursor: not-allowed;
+.readLink {
+  left: 0;
+}
+.watchLink {
+  left: 116px;
+}
+.editorialNav[data-mode="watch"] .readLink {
+  left: 116px;
+}
+.editorialNav[data-mode="watch"] .watchLink {
+  left: 0;
+}
+.watchCell,
+.outlineCell {
+  color: transparent;
+  -webkit-text-stroke: 0.5px var(--color-ch-midnite);
+}
+.navTrack[data-visual-mode="watch"] .watchCell {
+  color: var(--color-ch-midnite);
+  background: var(--color-ch-teal);
+  -webkit-text-stroke: 0;
+  outline: 1px solid var(--color-ch-midnite);
+  box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+}
+.watchHeader {
+  padding-top: 48px;
+  padding-bottom: 33px;
+  gap: 36px;
+  border-bottom: 1px solid var(--color-ch-midnite);
 }
 
 .features {
@@ -173,6 +215,11 @@
 }
 
 @media (min-width: 768px) {
+  .watchHeader {
+    padding-top: 51px;
+    padding-bottom: 32px;
+    border-bottom: 0;
+  }
   .editorialHeader {
     flex-direction: row;
     align-items: center;
@@ -241,6 +288,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .navTrack {
+    transition: none;
+  }
   .featureMetadata,
   .featurePreview {
     transition: none;

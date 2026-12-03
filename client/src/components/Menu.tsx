@@ -155,7 +155,7 @@ export default function Menu() {
               <MenuButton variant="square" onClick={close} href="/read">
                 Read
               </MenuButton>
-              <MenuButton variant="square" onClick={close}>
+              <MenuButton variant="square" onClick={close} href="/watch">
                 Watch
               </MenuButton>
             </div>
