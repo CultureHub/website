@@ -21,6 +21,7 @@ export function EducationSlideshow({
   const slide = slides[current];
 
   useEffect(() => {
+    if (count < 2) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pauseForMotion = () => {
       if (motion.matches) setPaused(true);
@@ -28,7 +29,7 @@ export function EducationSlideshow({
     pauseForMotion();
     motion.addEventListener("change", pauseForMotion);
     return () => motion.removeEventListener("change", pauseForMotion);
-  }, []);
+  }, [count]);
 
   useEffect(() => {
     if (count < 2 || paused || hover || focus) return;
