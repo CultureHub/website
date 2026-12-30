@@ -11,6 +11,7 @@ import {qaType, articleBlockTypes} from './articleBlocks'
 import {readPageType, featuredArticleType} from './readPageType'
 import {videoType} from './videoType'
 import {watchPageType} from './watchPageType'
+import {educationPageType} from './educationPageType'
 
 export const schemaTypes = [
   projectType,
@@ -26,6 +27,7 @@ export const schemaTypes = [
   featuredArticleType,
   videoType,
   watchPageType,
+  educationPageType,
   ...articleBlockTypes,
   qaType,
 ]

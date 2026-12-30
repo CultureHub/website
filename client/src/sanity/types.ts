@@ -102,6 +102,29 @@ export type Credits = {
   }>;
 };
 
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type EducationSlideImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+  credits?: string;
+  _type: "image";
+};
+
+export type Intro = {
+  lead: string;
+  body: string;
+  image: EducationSlideImage;
+};
+
 export type Qa = {
   _type: "qa";
   question: string;
@@ -123,13 +146,6 @@ export type Qa = {
     _type: "block";
     _key: string;
   }>;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
 export type ImageText = {
@@ -261,6 +277,168 @@ export type ArticleText = {
   >;
 };
 
+export type ProgramReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "program";
+};
+
+export type ProjectReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "project";
+};
+
+export type EducationPage = {
+  _id: string;
+  _type: "educationPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  heading: string;
+  introText: string;
+  coLab: {
+    title: string;
+    intro: Intro;
+    upcomingTitle: string;
+    program: ProgramReference;
+    slides?: Array<{
+      image: EducationSlideImage;
+      caption: string;
+      _type: "educationSlide";
+      _key: string;
+    }>;
+    pastTitle: string;
+    pastCourses?: Array<{
+      yearLabel: string;
+      title: string;
+      teachers: string;
+      href?: string;
+      _type: "pastCourse";
+      _key: string;
+    }>;
+  };
+  seoulArts: {
+    title: string;
+    intro: Intro;
+    mission: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    pillars: Array<{
+      image: EducationSlideImage;
+      label: string;
+      _type: "educationPillar";
+      _key: string;
+    }>;
+    projectsTitle: string;
+    featuredProjects?: Array<
+      {
+        _key: string;
+      } & ProjectReference
+    >;
+    xLab: {
+      title: string;
+      intro: Intro;
+    };
+    internships: {
+      title: string;
+      intro: Intro;
+    };
+    telematicTitle: string;
+    telematicDescription: string;
+    telematicCourses?: Array<{
+      term: string;
+      years: string;
+      title: string;
+      cities: string;
+      partner?: string;
+      teachers: string;
+      _type: "telematicCourse";
+      _key: string;
+    }>;
+  };
+  higherEducation: {
+    title: string;
+    description: string;
+    collegeTitle: string;
+    coursesTitle: string;
+    courses?: Array<{
+      title: string;
+      credit: string;
+      _type: "educationListing";
+      _key: string;
+    }>;
+    guestTitle: string;
+    guestTeaching?: Array<{
+      title: string;
+      credit: string;
+      _type: "educationListing";
+      _key: string;
+    }>;
+    continuingTitle: string;
+    continuingDescription: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: Array<{
+        href: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    slides?: Array<{
+      image: EducationSlideImage;
+      caption: string;
+      _type: "educationSlide";
+      _key: string;
+    }>;
+    workshopsTitle: string;
+    workshops?: Array<{
+      title: string;
+      credit: string;
+      _type: "educationListing";
+      _key: string;
+    }>;
+  };
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
 export type VideoReference = {
   _ref: string;
   _type: "reference";
@@ -301,22 +479,6 @@ export type Video = {
     credits?: string;
     _type: "image";
   };
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
 };
 
 export type ArticleReference = {
@@ -451,13 +613,6 @@ export type Slug = {
   _type: "slug";
   current: string;
   source?: string;
-};
-
-export type ProgramReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "program";
 };
 
 export type ArtistReference = {
@@ -744,13 +899,6 @@ export type ArtAndTechnologyPage = {
       _key: string;
     } & ProgramReference
   >;
-};
-
-export type ProjectReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "project";
 };
 
 export type Artist = {
@@ -1394,31 +1542,34 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | Credits
-  | Qa
   | SanityImageAssetReference
+  | EducationSlideImage
+  | Intro
+  | Qa
   | ImageText
   | ImagePair
   | ArticleImage
   | PullQuote
   | ArticleHeading
   | ArticleText
+  | ProgramReference
+  | ProjectReference
+  | EducationPage
+  | SanityImageCrop
+  | SanityImageHotspot
   | VideoReference
   | WatchPage
   | Video
-  | SanityImageCrop
-  | SanityImageHotspot
   | ArticleReference
   | FeaturedArticle
   | ReadPage
   | Article
   | Slug
-  | ProgramReference
   | ArtistReference
   | Event
   | OpportunityReference
   | CommunityPage
   | ArtAndTechnologyPage
-  | ProjectReference
   | Artist
   | Project
   | FestivalReference
@@ -1433,6 +1584,219 @@ export type AllSanitySchemaTypes =
   | SanityAssetSourceData
   | SanityImageAsset
   | Geopoint;
+
+// Source: ../client/src/sanity/education-data.ts
+// Variable: getEducationPageQuery
+// Query: *[_type=="educationPage" && _id=="educationPage"][0]{  heading,introText,  coLab{    title,upcomingTitle,pastTitle,intro{lead,body,image{asset,alt,credits,crop,hotspot}},    slides[]{_key,caption,image{asset,alt,credits,crop,hotspot}},    pastCourses[]{_key,yearLabel,title,teachers,href}  },  seoulArts{    title,intro{lead,body,image{asset,alt,credits,crop,hotspot}},mission,    pillars[]{_key,label,image{asset,alt,credits,crop,hotspot}},    projectsTitle,featuredProjects[]->{      _id,title,slug,heroImage{asset,alt,crop,hotspot},people,      "artists": *[_type=="artist" && references(^._id)]{_id,name}    },    xLab{title,intro{lead,body,image{asset,alt,credits,crop,hotspot}}},    internships{title,intro{lead,body,image{asset,alt,credits,crop,hotspot}}},    telematicTitle,telematicDescription,    telematicCourses[]{_key,term,years,title,cities,partner,teachers}  },  higherEducation{    title,description,collegeTitle,coursesTitle,courses[]{_key,title,credit},    guestTitle,guestTeaching[]{_key,title,credit},continuingTitle,continuingDescription,    slides[]{_key,caption,image{asset,alt,credits,crop,hotspot}},    workshopsTitle,workshops[]{_key,title,credit}  },  "upcomingCourses": *[    _type == "event" && defined(^.coLab.program._ref) && ^.coLab.program->slug.current == "colab" &&    program._ref == ^.coLab.program._ref && defined(slug.current) && slug.current != "" &&    defined(title) && count(dateTimes[defined(dateTime(start)) && dateTime(end) >= dateTime($asOf)]) > 0  ] {    _id,title,"slug":slug.current,locationShort,timezoneLabel,    "dateTimes": dateTimes[defined(dateTime(start)) && defined(dateTime(end))],    "program":program->{title,shortLabel},heroImage{asset,alt,crop,hotspot}  } | order(dateTime((dateTimes | order(dateTime(start) asc))[0].start) asc, _id asc)}
+export type GetEducationPageQueryResult = {
+  heading: string;
+  introText: string;
+  coLab: {
+    title: string;
+    upcomingTitle: string;
+    pastTitle: string;
+    intro: {
+      lead: string;
+      body: string;
+      image: {
+        asset: SanityImageAssetReference | null;
+        alt: string;
+        credits: string | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+      };
+    };
+    slides: Array<{
+      _key: string;
+      caption: string;
+      image: {
+        asset: SanityImageAssetReference | null;
+        alt: string;
+        credits: string | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+      };
+    }> | null;
+    pastCourses: Array<{
+      _key: string;
+      yearLabel: string;
+      title: string;
+      teachers: string;
+      href: string | null;
+    }> | null;
+  };
+  seoulArts: {
+    title: string;
+    intro: {
+      lead: string;
+      body: string;
+      image: {
+        asset: SanityImageAssetReference | null;
+        alt: string;
+        credits: string | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+      };
+    };
+    mission: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    pillars: Array<{
+      _key: string;
+      label: string;
+      image: {
+        asset: SanityImageAssetReference | null;
+        alt: string;
+        credits: string | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+      };
+    }>;
+    projectsTitle: string;
+    featuredProjects: Array<{
+      _id: string;
+      title: string;
+      slug: Slug;
+      heroImage: {
+        asset: SanityImageAssetReference | null;
+        alt: string;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+      };
+      people: string | null;
+      artists: Array<{
+        _id: string;
+        name: string;
+      }>;
+    }> | null;
+    xLab: {
+      title: string;
+      intro: {
+        lead: string;
+        body: string;
+        image: {
+          asset: SanityImageAssetReference | null;
+          alt: string;
+          credits: string | null;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+        };
+      };
+    };
+    internships: {
+      title: string;
+      intro: {
+        lead: string;
+        body: string;
+        image: {
+          asset: SanityImageAssetReference | null;
+          alt: string;
+          credits: string | null;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+        };
+      };
+    };
+    telematicTitle: string;
+    telematicDescription: string;
+    telematicCourses: Array<{
+      _key: string;
+      term: string;
+      years: string;
+      title: string;
+      cities: string;
+      partner: string | null;
+      teachers: string;
+    }> | null;
+  };
+  higherEducation: {
+    title: string;
+    description: string;
+    collegeTitle: string;
+    coursesTitle: string;
+    courses: Array<{
+      _key: string;
+      title: string;
+      credit: string;
+    }> | null;
+    guestTitle: string;
+    guestTeaching: Array<{
+      _key: string;
+      title: string;
+      credit: string;
+    }> | null;
+    continuingTitle: string;
+    continuingDescription: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: Array<{
+        href: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    slides: Array<{
+      _key: string;
+      caption: string;
+      image: {
+        asset: SanityImageAssetReference | null;
+        alt: string;
+        credits: string | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+      };
+    }> | null;
+    workshopsTitle: string;
+    workshops: Array<{
+      _key: string;
+      title: string;
+      credit: string;
+    }> | null;
+  };
+  upcomingCourses: Array<{
+    _id: string;
+    title: string;
+    slug: string;
+    locationShort: string | null;
+    timezoneLabel: string | null;
+    dateTimes: Array<{
+      start: string;
+      end: string;
+      _type: "dateTimeRange";
+      _key: string;
+    }> | null;
+    program: {
+      title: string;
+      shortLabel: string;
+    };
+    heroImage: {
+      asset: SanityImageAssetReference | null;
+      alt: string;
+      crop: SanityImageCrop | null;
+      hotspot: SanityImageHotspot | null;
+    };
+  }>;
+} | null;
 
 // Source: ../client/src/sanity/queries.ts
 // Variable: getWatchPageQuery
@@ -3684,6 +4048,7 @@ export type GetArticleBySlugQueryResult = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
+    '*[_type=="educationPage" && _id=="educationPage"][0]{\n  heading,introText,\n  coLab{\n    title,upcomingTitle,pastTitle,intro{lead,body,image{asset,alt,credits,crop,hotspot}},\n    slides[]{_key,caption,image{asset,alt,credits,crop,hotspot}},\n    pastCourses[]{_key,yearLabel,title,teachers,href}\n  },\n  seoulArts{\n    title,intro{lead,body,image{asset,alt,credits,crop,hotspot}},mission,\n    pillars[]{_key,label,image{asset,alt,credits,crop,hotspot}},\n    projectsTitle,featuredProjects[]->{\n      _id,title,slug,heroImage{asset,alt,crop,hotspot},people,\n      "artists": *[_type=="artist" && references(^._id)]{_id,name}\n    },\n    xLab{title,intro{lead,body,image{asset,alt,credits,crop,hotspot}}},\n    internships{title,intro{lead,body,image{asset,alt,credits,crop,hotspot}}},\n    telematicTitle,telematicDescription,\n    telematicCourses[]{_key,term,years,title,cities,partner,teachers}\n  },\n  higherEducation{\n    title,description,collegeTitle,coursesTitle,courses[]{_key,title,credit},\n    guestTitle,guestTeaching[]{_key,title,credit},continuingTitle,continuingDescription,\n    slides[]{_key,caption,image{asset,alt,credits,crop,hotspot}},\n    workshopsTitle,workshops[]{_key,title,credit}\n  },\n  "upcomingCourses": *[\n    _type == "event" && defined(^.coLab.program._ref) && ^.coLab.program->slug.current == "colab" &&\n    program._ref == ^.coLab.program._ref && defined(slug.current) && slug.current != "" &&\n    defined(title) && count(dateTimes[defined(dateTime(start)) && dateTime(end) >= dateTime($asOf)]) > 0\n  ] {\n    _id,title,"slug":slug.current,locationShort,timezoneLabel,\n    "dateTimes": dateTimes[defined(dateTime(start)) && defined(dateTime(end))],\n    "program":program->{title,shortLabel},heroImage{asset,alt,crop,hotspot}\n  } | order(dateTime((dateTimes | order(dateTime(start) asc))[0].start) asc, _id asc)\n}': GetEducationPageQueryResult;
     '*[_type == "watchPage" && _id == "watchPage"][0]{\n    heading, videos[]->{_id, title, youtubeId, description, durationSeconds,\n      thumbnail{asset, hotspot, crop, alt, credits}}\n  }': GetWatchPageQueryResult;
     '*[_type == "readPage" && _id == "readPage"][0]{\n    heading, articleIndexTitle,\n    featuredArticles[]{\n      _key, previewMode, previewQuote, previewWordCount,\n      article->{\n        _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,\n        "authorName": author.name,\n        heroImage { asset, hotspot, crop, alt, credits },\n        content[_type in ["articleText", "imageText"]]{_type, text}\n      }\n    }\n  }': GetReadPageQueryResult;
     '*[\n    _type == "article" && defined(slug.current) && slug.current != "" &&\n    defined(title) && defined(publishDate) && !(_id in $excludedIds)\n  ] | order(publishDate desc, _id asc){\n    _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,\n    "authorName": author.name,\n    heroImage { asset, hotspot, crop, alt, credits }\n  }': GetArticleIndexQueryResult;

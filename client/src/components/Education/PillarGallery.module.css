@@ -1,0 +1,64 @@
+.number {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  font-feature-settings: "ss02";
+}
+.number[aria-current="true"] {
+  font-feature-settings: "ss03";
+}
+@media (min-width: 768px) {
+  .number {
+    min-height: 38px;
+    min-width: 36px;
+  }
+}
+.strip {
+  display: flex;
+  aspect-ratio: 1312 / 480;
+  min-width: 0;
+  width: 100%;
+}
+.panel {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  flex: 148 1 0;
+  background: black;
+  cursor: pointer;
+  outline-offset: -4px;
+  outline-color: white;
+}
+.panel[aria-pressed="true"] {
+  flex-grow: 720;
+}
+.panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+/* Figma's narrow panels reveal a different part of each full photo. */
+.panel:nth-child(3) img,
+.panel:nth-child(5) img {
+  object-position: 38% center;
+}
+.panel:nth-child(4) img {
+  object-position: 76% center;
+}
+.panel[aria-pressed="true"] img {
+  opacity: 1;
+  object-position: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition: flex-grow 300ms ease-in-out;
+  }
+  .panel img {
+    transition:
+      opacity 300ms ease-in-out,
+      object-position 300ms ease-in-out;
+  }
+}

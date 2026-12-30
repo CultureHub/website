@@ -12,10 +12,12 @@ type FeaturedProject = NonNullable<
 
 interface MobileProjectsCarouselProps {
   projects: FeaturedProject[];
+  cropTo?: [number, number];
 }
 
 export default function MobileProjectsCarousel({
   projects,
+  cropTo,
 }: MobileProjectsCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -70,6 +72,7 @@ export default function MobileProjectsCarousel({
             >
               <SanityImage
                 image={p.heroImage}
+                cropTo={cropTo}
                 className="w-full aspect-[5/6] object-cover border border-ch-midnite"
               />
             </Link>

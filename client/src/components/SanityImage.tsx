@@ -10,6 +10,8 @@ type ImageComponentProps = {
   height?: number | `${number}`;
   fill?: boolean;
   objectFit?: "contain" | "cover" | "fill" | "none" | "scale-down";
+  cropTo?: [number, number];
+  maxWidth?: number;
 };
 
 export default function SanityImage({
@@ -19,8 +21,20 @@ export default function SanityImage({
   height,
   fill,
   objectFit,
+  cropTo,
+  maxWidth,
 }: ImageComponentProps) {
-  const imageUrl = urlFor(image)?.url();
+  const source = urlFor(image);
+  const imageUrl = cropTo
+    ? source
+        ?.width(cropTo[0])
+        .height(cropTo[1])
+        .fit("crop")
+        .auto("format")
+        .url()
+    : maxWidth
+      ? source?.width(maxWidth).fit("max").auto("format").url()
+      : source?.url();
   const imageDimensions = imageUrl ? getImageDimensions(imageUrl) : null;
 
   if (!imageUrl) return null;
@@ -30,6 +44,7 @@ export default function SanityImage({
 
   return (
     <Image
+      unoptimized={!!cropTo || !!maxWidth}
       src={imageUrl}
       alt={typeof image === "object" && "alt" in image ? image.alt || "" : ""}
       width={fill ? undefined : imageWidth}

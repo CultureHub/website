@@ -166,10 +166,15 @@ export default function Menu() {
                 variant="square-inverted"
                 className="mt-5"
                 onClick={close}
+                href="/education"
               >
                 Education
               </MenuButton>
-              <MenuButton variant="rounded" onClick={close}>
+              <MenuButton
+                variant="rounded"
+                onClick={close}
+                href="/education#colab"
+              >
                 CoLab
               </MenuButton>
               <MenuButton variant="rounded" onClick={close}>
