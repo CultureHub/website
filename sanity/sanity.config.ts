@@ -13,7 +13,16 @@ export default defineConfig({
 
   plugins: [structureTool({structure}), visionTool()],
 
+  document: {
+    actions: (previous, context) =>
+      ['readPage', 'watchPage'].includes(context.schemaType)
+        ? previous.filter((action) => action.action !== 'duplicate')
+        : previous,
+  },
+
   schema: {
     types: schemaTypes,
+    templates: (previous) =>
+      previous.filter((template) => !['readPage', 'watchPage'].includes(template.schemaType)),
   },
 })

@@ -1,0 +1,34 @@
+.watch {
+  background: #ccf1ff;
+  color: #0a0018;
+}
+.watch :global(.border-ch-lite) {
+  border-color: #0a0018;
+}
+.watch input::placeholder,
+.watch button[title="Click to copy email"] {
+  color: #0a0018;
+}
+.watch button[title="Click to copy email"]:hover {
+  text-decoration: underline;
+}
+.watch a img {
+  display: none;
+}
+.watch button:has(img[alt="Submit icon"]) {
+  background: transparent;
+  border: 1px solid #0a0018;
+}
+.logo {
+  display: block;
+  width: 466px;
+  max-width: 100%;
+  aspect-ratio: 466/68;
+  background: #0a0018;
+  mask: url("/ch_logo_large_lite.svg") center/contain no-repeat;
+}
+@media (max-width: 767px) {
+  .watch {
+    padding: 24px 28px 32px;
+  }
+}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { MillingFont, BrookFont, NewEdgeFont } from "@/atoms/text";
 import Menu from "@/components/Menu";
-import Footer from "@/components/Footer";
+import SiteFooter from "@/components/SiteFooter";
+import { EditorialNavigationProvider } from "@/components/Editorial/EditorialNavigationProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,9 +21,11 @@ export default function RootLayout({
       <body
         className={`${MillingFont.className} ${MillingFont.variable} ${BrookFont.variable} ${NewEdgeFont.variable} antialiased`}
       >
-        <Menu />
-        <div className="pt-[61px]">{children}</div>
-        <Footer />
+        <EditorialNavigationProvider>
+          <Menu />
+          <div className="pt-[61px]">{children}</div>
+          <SiteFooter />
+        </EditorialNavigationProvider>
       </body>
     </html>
   );

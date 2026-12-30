@@ -18,7 +18,7 @@ const components: PortableTextComponents = {
           ) : null}
           {answer ? (
             <div className="font-miller text-[28px] leading-10 tracking-[-0.02em]">
-              <NextPortableText value={answer} />
+              <PortableText value={answer} />
             </div>
           ) : null}
         </div>

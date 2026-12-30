@@ -20,6 +20,15 @@ export default function ArticleBody({
         switch (block._type) {
           case "articleText":
             return <TextBlock key={block._key} block={block} />;
+          case "articleHeading":
+            return block.text?.trim() ? (
+              <h2
+                key={block._key}
+                className="px-16 font-milling text-[32px] font-bold leading-tight tracking-[-0.03em] md:text-[48px]"
+              >
+                {block.text}
+              </h2>
+            ) : null;
           case "pullQuote":
             return <PullQuoteBlock key={block._key} block={block} />;
           case "articleImage":

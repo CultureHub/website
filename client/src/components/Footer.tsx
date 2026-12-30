@@ -1,10 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import EmailLink from "@/components/EmailLink";
+import styles from "./footer.module.css";
 
-export default function Footer() {
+export default function Footer({
+  variant = "default",
+}: {
+  variant?: "default" | "watch";
+}) {
+  const watch = variant === "watch";
   return (
-    <footer className="bg-ch-midnite p-8 text-ch-lite">
+    <footer
+      data-variant={variant}
+      className={
+        watch ? `${styles.watch} p-8` : "bg-ch-midnite p-8 text-ch-lite"
+      }
+    >
       <div className="flex flex-col md:flex-row w-full justify-between gap-7">
         <div className="flex-1 flex justify-between py-4 border-t-[1px] border-ch-lite">
           <h2 className="flex-1 md:flex-initial uppercase font-bold tracking-tighter">
@@ -115,13 +126,21 @@ export default function Footer() {
         </div>
       </div>
       <div className="flex flex-col md:flex-row gap-12 mt-[27px]">
-        <Image
-          loading="eager"
-          width="466"
-          height="68"
-          src="/ch_logo_large_lite.svg"
-          alt="CultureHub logo"
-        />
+        {watch ? (
+          <span
+            role="img"
+            aria-label="CultureHub logo"
+            className={styles.logo}
+          />
+        ) : (
+          <Image
+            loading="eager"
+            width="466"
+            height="68"
+            src="/ch_logo_large_lite.svg"
+            alt="CultureHub logo"
+          />
+        )}
         <p className="w-80 md:self-end">
           A global arts and technology community founded by SeoulArts & La MaMa
         </p>

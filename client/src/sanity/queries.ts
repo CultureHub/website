@@ -3,6 +3,56 @@ import { defineQuery } from "next-sanity";
 
 const options = { next: { revalidate: 30 } };
 
+export function getWatchPage() {
+  const getWatchPageQuery =
+    defineQuery(`*[_type == "watchPage" && _id == "watchPage"][0]{
+    heading, videos[]->{_id, title, youtubeId, description, durationSeconds,
+      thumbnail{asset, hotspot, crop, alt, credits}}
+  }`);
+  return client.fetch(
+    getWatchPageQuery,
+    {},
+    { ...options, perspective: "published" },
+  );
+}
+
+export function getReadPage() {
+  const getReadPageQuery =
+    defineQuery(`*[_type == "readPage" && _id == "readPage"][0]{
+    heading, articleIndexTitle,
+    featuredArticles[]{
+      _key, previewMode, previewQuote, previewWordCount,
+      article->{
+        _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,
+        "authorName": author.name,
+        heroImage { asset, hotspot, crop, alt, credits },
+        content[_type in ["articleText", "imageText"]]{_type, text}
+      }
+    }
+  }`);
+  return client.fetch(
+    getReadPageQuery,
+    {},
+    { ...options, perspective: "published" },
+  );
+}
+
+export function getArticleIndex(excludedIds: string[]) {
+  const getArticleIndexQuery = defineQuery(`*[
+    _type == "article" && defined(slug.current) && slug.current != "" &&
+    defined(title) && defined(publishDate) && !(_id in $excludedIds)
+  ] | order(publishDate desc, _id asc){
+    _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,
+    "authorName": author.name,
+    heroImage { asset, hotspot, crop, alt, credits }
+  }`);
+  return client.fetch(
+    getArticleIndexQuery,
+    { excludedIds },
+    { ...options, perspective: "published" },
+  );
+}
+
 export function getArtistsBySlug(slug: string) {
   const getArtistsBySlugQuery =
     defineQuery(`*[_type == "artist" && slug.current == $slug]{
@@ -559,6 +609,7 @@ export async function getArticleBySlug(slug: string) {
         _key,
         _type,
         _type == "articleText" => { align, style, text },
+        _type == "articleHeading" => { text },
         _type == "pullQuote" => { text, size },
         _type == "articleImage" => {
           layout,
