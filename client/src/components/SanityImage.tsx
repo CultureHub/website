@@ -10,6 +10,7 @@ type ImageComponentProps = {
   height?: number | `${number}`;
   fill?: boolean;
   objectFit?: "contain" | "cover" | "fill" | "none" | "scale-down";
+  cropTo?: [number, number];
 };
 
 export default function SanityImage({
@@ -19,8 +20,12 @@ export default function SanityImage({
   height,
   fill,
   objectFit,
+  cropTo,
 }: ImageComponentProps) {
-  const imageUrl = urlFor(image)?.url();
+  const source = urlFor(image);
+  const imageUrl = cropTo
+    ? source?.width(cropTo[0]).height(cropTo[1]).fit("crop").url()
+    : source?.url();
   const imageDimensions = imageUrl ? getImageDimensions(imageUrl) : null;
 
   if (!imageUrl) return null;
