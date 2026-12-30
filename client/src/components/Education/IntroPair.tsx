@@ -8,9 +8,13 @@ export function IntroPair({
   intro: EducationData["coLab"]["intro"];
   imageFirst?: boolean;
 }) {
+  if (!intro) return null;
+  const columns = imageFirst
+    ? "md:grid-cols-[655fr_633fr]"
+    : "md:grid-cols-[633fr_655fr]";
   return (
     <div
-      className={`px-6 md:px-16 grid gap-6 py-8 text-black ${imageFirst ? "md:grid-cols-[655fr_633fr]" : "md:grid-cols-[633fr_655fr]"}`}
+      className={`px-6 md:px-16 grid gap-6 py-8 text-black ${intro.image?.asset ? columns : ""}`}
     >
       <div
         className={`flex flex-col justify-between gap-8 ${imageFirst ? "md:order-last" : ""}`}
@@ -22,11 +26,13 @@ export function IntroPair({
           {intro.body}
         </p>
       </div>
-      <SanityImage
-        image={intro.image}
-        cropTo={[1310, 1318]}
-        className="aspect-[655/659] object-cover w-full self-center"
-      />
+      {intro.image?.asset && (
+        <SanityImage
+          image={intro.image}
+          cropTo={[1310, 1318]}
+          className="aspect-[655/659] object-cover w-full self-center"
+        />
+      )}
     </div>
   );
 }

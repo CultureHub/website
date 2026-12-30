@@ -31,18 +31,18 @@ export const getEducationPageQuery =
   "upcomingCourses": *[
     _type == "event" && defined(^.coLab.program._ref) && ^.coLab.program->slug.current == "colab" &&
     program._ref == ^.coLab.program._ref && defined(slug.current) && slug.current != "" &&
-    defined(title) && count(dateTimes) > 0 && defined(dateTimes[0].start) &&
-    dateTime(dateTimes[-1].end) >= dateTime($asOf)
-  ] | order(dateTime(dateTimes[0].start) asc, _id asc) {
-    _id,title,"slug":slug.current,dateTimes,locationShort,timezoneLabel,
+    defined(title) && count(dateTimes[defined(dateTime(start)) && dateTime(end) >= dateTime($asOf)]) > 0
+  ] {
+    _id,title,"slug":slug.current,locationShort,timezoneLabel,
+    "dateTimes": dateTimes[defined(dateTime(start)) && defined(dateTime(end))],
     "program":program->{title,shortLabel},heroImage{asset,alt,crop,hotspot}
-  }
+  } | order(dateTime((dateTimes | order(dateTime(start) asc))[0].start) asc, _id asc)
 }`);
 
 function normalize(page: NonNullable<GetEducationPageQueryResult>) {
   const { coLab, seoulArts, higherEducation } = page;
   const ids = new Set<string>();
-  const featuredProjects = (seoulArts.featuredProjects ?? []).filter((p) => {
+  const featuredProjects = (seoulArts?.featuredProjects ?? []).filter((p) => {
     if (
       !p?.slug?.current?.trim() ||
       !p.title?.trim() ||
@@ -57,27 +57,27 @@ function normalize(page: NonNullable<GetEducationPageQueryResult>) {
     ...page,
     coLab: {
       ...coLab,
-      slides: (coLab.slides ?? []).filter(
-        (s) => s.image?.asset && s.caption?.trim(),
+      slides: (coLab?.slides ?? []).filter(
+        (s) => s?.image?.asset && s.caption?.trim(),
       ),
-      pastCourses: coLab.pastCourses ?? [],
+      pastCourses: coLab?.pastCourses ?? [],
     },
     seoulArts: {
       ...seoulArts,
       featuredProjects,
-      pillars: (seoulArts.pillars ?? []).filter(
-        (p) => p.image?.asset && p.label?.trim(),
+      pillars: (seoulArts?.pillars ?? []).filter(
+        (p) => p?.image?.asset && p.label?.trim(),
       ),
-      telematicCourses: seoulArts.telematicCourses ?? [],
+      telematicCourses: seoulArts?.telematicCourses ?? [],
     },
     higherEducation: {
       ...higherEducation,
-      slides: (higherEducation.slides ?? []).filter(
-        (s) => s.image?.asset && s.caption?.trim(),
+      slides: (higherEducation?.slides ?? []).filter(
+        (s) => s?.image?.asset && s.caption?.trim(),
       ),
-      courses: higherEducation.courses ?? [],
-      guestTeaching: higherEducation.guestTeaching ?? [],
-      workshops: higherEducation.workshops ?? [],
+      courses: higherEducation?.courses ?? [],
+      guestTeaching: higherEducation?.guestTeaching ?? [],
+      workshops: higherEducation?.workshops ?? [],
     },
     upcomingCourses: (page.upcomingCourses ?? []).filter(
       (c) => c.title?.trim() && c.slug?.trim(),
@@ -95,7 +95,7 @@ export async function getEducationPage(
   const page = await client.fetch(
     getEducationPageQuery,
     { asOf },
-    { perspective: "published", next: { revalidate: 30 } },
+    { perspective: "published", cache: "no-store" },
   );
   return page ? normalize(page) : null;
 }

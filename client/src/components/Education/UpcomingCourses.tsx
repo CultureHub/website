@@ -7,8 +7,16 @@ import { parseDate } from "@/util/event-date";
 
 export function formatCourseRange(dates: CourseCard["dateTimes"]): string {
   if (!dates?.length) return "";
-  const start = parseDate(dates[0].start);
-  const end = parseDate(dates[dates.length - 1].end);
+  // Compare instants, then display the original local dates, including offsets.
+  let firstStart = dates[0].start;
+  let lastEnd = dates[0].end;
+  for (const session of dates) {
+    if (Date.parse(session.start) < Date.parse(firstStart))
+      firstStart = session.start;
+    if (Date.parse(session.end) > Date.parse(lastEnd)) lastEnd = session.end;
+  }
+  const start = parseDate(firstStart);
+  const end = parseDate(lastEnd);
   const label = (d: Date) =>
     `${d.toLocaleString("en-US", { month: "short" })}. ${d.getDate()}`;
   const sameYear = start.getFullYear() === end.getFullYear();

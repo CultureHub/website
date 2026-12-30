@@ -22,3 +22,8 @@ Both slideshow frames measure 1318×774, including 1318×659 images. All five pi
 - Ran the published GROQ with `2026-07-10T18:00:00Z` (both events) and one second later (only Story & Signal). The current-time production build hid Upcoming Courses and preserved the 13 standalone entries. `/events`, `/colab` and `/community` returned 200. Tested menu navigation to `/education` and `/education#colab`.
 - `2r5hg86f/production`: validated the singleton with zero Studio validation errors. Confirmed 18 image assets, the `colab` program and ordered `eat`, `hearing-time-in-silence` projects. A repeat dry run stopped at the existing document. Both original events and projects remain. No placeholders or preview drafts created.
 - Studio browser required a login, so the editor tabs were not checked interactively. Studio build and schema tests passed. Separate Studio `tsc --noEmit` reports existing `festivalType.ts` rule typing errors and missing `react-dom/server` declarations in `editorial-schema.test.ts`.
+
+## Review follow-up
+
+- The original build served a stale response with `s-maxage=30`. After changing the Education fetch to `no-store`, Next built a dynamic route. Chromium received HTTP 200 with `private, no-cache, no-store, max-age=0, must-revalidate`, three section links, 13 past CoLab courses and no upcoming event links.
+- Reversing the session order in a read-only GROQ projection reproduced an early cutoff. After the fix, both the published and reversed projections returned both courses at `2026-07-10T14:00:00-04:00`, only Story & Signal at `2026-07-10T18:00:01Z`, and neither in December. Jest covered overlapping date ranges and partial sections, including keeping intro text when its photo is absent.

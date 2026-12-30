@@ -17,11 +17,15 @@ export default async function EducationPage() {
           { id: "colab", label: page.coLab.title },
           { id: "seoularts", label: page.seoulArts.title },
           { id: "higher-education", label: page.higherEducation.title },
-        ]}
+        ].filter(({ label }) => label?.trim())}
       />
-      <CoLab data={page.coLab} courses={page.upcomingCourses} />
-      <SeoulArts data={page.seoulArts} />
-      <HigherEducation data={page.higherEducation} />
+      {page.coLab.title?.trim() && (
+        <CoLab data={page.coLab} courses={page.upcomingCourses} />
+      )}
+      {page.seoulArts.title?.trim() && <SeoulArts data={page.seoulArts} />}
+      {page.higherEducation.title?.trim() && (
+        <HigherEducation data={page.higherEducation} />
+      )}
     </main>
   );
 }

@@ -67,6 +67,24 @@ it("uses the site's 404 without a singleton", async () => {
   load.mockResolvedValueOnce(null);
   await expect(EducationPage()).rejects.toThrow("404");
 });
+it("skips absent sections, jumps and intro pairs without losing the archive", async () => {
+  load.mockResolvedValueOnce({
+    ...data,
+    coLab: { ...data.coLab, intro: null },
+    seoulArts: {
+      ...data.seoulArts,
+      intro: { lead: "Seoul introduction" },
+      xLab: null,
+      internships: null,
+    },
+    higherEducation: {},
+  });
+  render(await EducationPage());
+  expect(screen.getByText("Archive")).toBeVisible();
+  expect(screen.getByText("Seoul introduction")).toBeVisible();
+  expect(document.querySelector('a[href="#higher-education"]')).toBeNull();
+  expect(screen.queryByText("X-Lab")).toBeNull();
+});
 it("connects stable anchors, retains curated order and omits empty groups", async () => {
   load.mockResolvedValueOnce(data);
   render(await EducationPage());

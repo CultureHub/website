@@ -24,19 +24,22 @@ export function SeoulArts({ data }: { data: EducationData["seoulArts"] }) {
           projects={data.featuredProjects}
         />
       )}
-      {[data.xLab, data.internships].map((block, i) => (
-        <div
-          key={i}
-          className={
-            i === 1 ? "pb-9 lg:[&_p:last-child]:min-h-[218px]" : "pb-9"
-          }
-        >
-          <div className="mx-6 md:mx-16">
-            <Subheading>{block.title}</Subheading>
-          </div>
-          <IntroPair intro={block.intro} imageFirst={i === 1} />
-        </div>
-      ))}
+      {[data.xLab, data.internships].map(
+        (block, i) =>
+          block?.intro && (
+            <div
+              key={i}
+              className={
+                i === 1 ? "pb-9 lg:[&_p:last-child]:min-h-[218px]" : "pb-9"
+              }
+            >
+              <div className="mx-6 md:mx-16">
+                <Subheading>{block.title}</Subheading>
+              </div>
+              <IntroPair intro={block.intro} imageFirst={i === 1} />
+            </div>
+          ),
+      )}
       {data.telematicCourses.length > 0 && (
         <div className="px-6 md:px-16 flex flex-col gap-9 [&>h3]:min-h-[82px]">
           <Subheading>{data.telematicTitle}</Subheading>

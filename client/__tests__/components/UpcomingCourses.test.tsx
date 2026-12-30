@@ -51,8 +51,17 @@ it("keeps arrows by default on existing carousels", () => {
   render(<Carousel>{[<span key="a">A</span>]}</Carousel>);
   expect(screen.getAllByRole("button")).toHaveLength(2);
 });
-it("keeps local dates and shows both years when the range crosses New Year", () => {
+it("shows the full local range for reordered or overlapping sessions", () => {
   expect(formatCourseRange(dates)).toBe("Jul. 6-10,2026");
+  expect(formatCourseRange([...dates].reverse())).toBe("Jul. 6-10,2026");
+  expect(
+    formatCourseRange([
+      range("2026-07-06T10:00:00Z", "2026-07-15T18:00:00Z"),
+      dates[1],
+    ]),
+  ).toBe("Jul. 6-15,2026");
+});
+it("shows both years when the range crosses New Year", () => {
   expect(
     formatCourseRange([range("2026-12-31T17:00:00Z", "2027-01-02T01:00:00Z")]),
   ).toBe("Dec. 31,2026-Jan. 2,2027");

@@ -39,6 +39,17 @@ it("keeps valid cards in order without duplicate projects or broken links", asyn
   expect(page?.upcomingCourses).toEqual([]);
   expect(fetch.mock.calls.at(-1)?.slice(1)).toMatchObject([
     { asOf: "2026-07-01T00:00:00Z" },
-    { perspective: "published", next: { revalidate: 30 } },
+    { perspective: "published", cache: "no-store" },
   ]);
+});
+it("preserves valid sections if a required section was omitted by an import", async () => {
+  fetch.mockResolvedValueOnce({
+    coLab: { title: "Workshops" },
+    seoulArts: null,
+    higherEducation: null,
+  });
+  const page = await getEducationPage();
+  expect(page?.coLab.title).toBe("Workshops");
+  expect(page?.seoulArts.featuredProjects).toEqual([]);
+  expect(page?.higherEducation.workshops).toEqual([]);
 });
