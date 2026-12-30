@@ -9,7 +9,7 @@ export default async function EducationPage() {
   const page = await getEducationPage();
   if (!page) notFound();
   return (
-    <main className="font-milling [&>section]:scroll-mt-[61px] lg:[&>section]:scroll-mt-[137px]">
+    <main className="font-milling [--education-bar:134px] md:[--education-bar:83px] lg:[--education-bar:76px] [&>section]:scroll-mt-[calc(61px+var(--education-bar))]">
       <EducationHeader
         heading={page.heading}
         introText={page.introText}
