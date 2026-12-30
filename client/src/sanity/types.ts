@@ -102,6 +102,29 @@ export type Credits = {
   }>;
 };
 
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type EducationSlideImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+  credits?: string;
+  _type: "image";
+};
+
+export type Intro = {
+  lead: string;
+  body: string;
+  image: EducationSlideImage;
+};
+
 export type Qa = {
   _type: "qa";
   question: string;
@@ -123,13 +146,6 @@ export type Qa = {
     _type: "block";
     _key: string;
   }>;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
 export type ImageText = {
@@ -261,6 +277,168 @@ export type ArticleText = {
   >;
 };
 
+export type ProgramReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "program";
+};
+
+export type ProjectReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "project";
+};
+
+export type EducationPage = {
+  _id: string;
+  _type: "educationPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  heading: string;
+  introText: string;
+  coLab: {
+    title: string;
+    intro: Intro;
+    upcomingTitle: string;
+    program: ProgramReference;
+    slides?: Array<{
+      image: EducationSlideImage;
+      caption: string;
+      _type: "educationSlide";
+      _key: string;
+    }>;
+    pastTitle: string;
+    pastCourses?: Array<{
+      yearLabel: string;
+      title: string;
+      teachers: string;
+      href?: string;
+      _type: "pastCourse";
+      _key: string;
+    }>;
+  };
+  seoulArts: {
+    title: string;
+    intro: Intro;
+    mission: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    pillars: Array<{
+      image: EducationSlideImage;
+      label: string;
+      _type: "educationPillar";
+      _key: string;
+    }>;
+    projectsTitle: string;
+    featuredProjects?: Array<
+      {
+        _key: string;
+      } & ProjectReference
+    >;
+    xLab: {
+      title: string;
+      intro: Intro;
+    };
+    internships: {
+      title: string;
+      intro: Intro;
+    };
+    telematicTitle: string;
+    telematicDescription: string;
+    telematicCourses?: Array<{
+      term: string;
+      years: string;
+      title: string;
+      cities: string;
+      partner?: string;
+      teachers: string;
+      _type: "telematicCourse";
+      _key: string;
+    }>;
+  };
+  higherEducation: {
+    title: string;
+    description: string;
+    collegeTitle: string;
+    coursesTitle: string;
+    courses?: Array<{
+      title: string;
+      credit: string;
+      _type: "educationListing";
+      _key: string;
+    }>;
+    guestTitle: string;
+    guestTeaching?: Array<{
+      title: string;
+      credit: string;
+      _type: "educationListing";
+      _key: string;
+    }>;
+    continuingTitle: string;
+    continuingDescription: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs?: Array<{
+        href: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    slides?: Array<{
+      image: EducationSlideImage;
+      caption: string;
+      _type: "educationSlide";
+      _key: string;
+    }>;
+    workshopsTitle: string;
+    workshops?: Array<{
+      title: string;
+      credit: string;
+      _type: "educationListing";
+      _key: string;
+    }>;
+  };
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
 export type VideoReference = {
   _ref: string;
   _type: "reference";
@@ -301,22 +479,6 @@ export type Video = {
     credits?: string;
     _type: "image";
   };
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
 };
 
 export type ArticleReference = {
@@ -451,13 +613,6 @@ export type Slug = {
   _type: "slug";
   current: string;
   source?: string;
-};
-
-export type ProgramReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "program";
 };
 
 export type ArtistReference = {
@@ -744,13 +899,6 @@ export type ArtAndTechnologyPage = {
       _key: string;
     } & ProgramReference
   >;
-};
-
-export type ProjectReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "project";
 };
 
 export type Artist = {
@@ -1394,31 +1542,34 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | Credits
-  | Qa
   | SanityImageAssetReference
+  | EducationSlideImage
+  | Intro
+  | Qa
   | ImageText
   | ImagePair
   | ArticleImage
   | PullQuote
   | ArticleHeading
   | ArticleText
+  | ProgramReference
+  | ProjectReference
+  | EducationPage
+  | SanityImageCrop
+  | SanityImageHotspot
   | VideoReference
   | WatchPage
   | Video
-  | SanityImageCrop
-  | SanityImageHotspot
   | ArticleReference
   | FeaturedArticle
   | ReadPage
   | Article
   | Slug
-  | ProgramReference
   | ArtistReference
   | Event
   | OpportunityReference
   | CommunityPage
   | ArtAndTechnologyPage
-  | ProjectReference
   | Artist
   | Project
   | FestivalReference

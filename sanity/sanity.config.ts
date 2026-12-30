@@ -4,6 +4,8 @@ import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {structure} from './structure'
 
+const protectedPages = ['readPage', 'watchPage', 'educationPage']
+
 export default defineConfig({
   name: 'default',
   title: 'website',
@@ -15,7 +17,7 @@ export default defineConfig({
 
   document: {
     actions: (previous, context) =>
-      ['readPage', 'watchPage'].includes(context.schemaType)
+      protectedPages.includes(context.schemaType)
         ? previous.filter((action) => action.action !== 'duplicate')
         : previous,
   },
@@ -23,6 +25,6 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     templates: (previous) =>
-      previous.filter((template) => !['readPage', 'watchPage'].includes(template.schemaType)),
+      previous.filter((template) => !protectedPages.includes(template.schemaType)),
   },
 })

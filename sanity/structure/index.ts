@@ -1,6 +1,12 @@
 import type {StructureResolver} from 'sanity/structure'
 
-const SINGLETONS = ['artAndTechnologyPage', 'communityPage', 'readPage', 'watchPage']
+const SINGLETONS = [
+  'artAndTechnologyPage',
+  'communityPage',
+  'readPage',
+  'watchPage',
+  'educationPage',
+]
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -15,6 +21,9 @@ export const structure: StructureResolver = (S) =>
       S.listItem()
         .title('Read Page')
         .child(S.document().schemaType('readPage').documentId('readPage')),
+      S.listItem()
+        .title('Education Page')
+        .child(S.document().schemaType('educationPage').documentId('educationPage')),
       S.listItem().title('Festivals').child(S.documentTypeList('festival').title('Festivals')),
       S.listItem()
         .title('Watch Page')
