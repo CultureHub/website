@@ -13,7 +13,7 @@ export function CoLab({
   courses: CourseCard[];
 }) {
   return (
-    <section id="colab">
+    <section id="colab" className="flex flex-col gap-px">
       <SectionHeading
         title={data.title}
         className="mx-6 md:mx-16"

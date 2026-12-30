@@ -31,7 +31,9 @@ export function UpcomingCourses({
   if (!courses.length) return null;
   return (
     <section className="px-6 md:px-16 pb-9">
-      <h3 className="border-y py-6 text-2xl font-thin mb-[21px]">{title}</h3>
+      <h3 className="border-y py-6 text-2xl font-thin leading-7 mb-[21px]">
+        {title}
+      </h3>
       <Carousel showArrows={courses.length > 2}>
         {courses.map((course) => (
           <Link
@@ -39,7 +41,7 @@ export function UpcomingCourses({
             href={`/events/${course.slug}`}
             className="flex flex-col gap-4.5"
           >
-            <div className="font-brook text-base uppercase leading-tight">
+            <div className="font-brook text-base uppercase leading-[19px]">
               <div className="flex items-center gap-4.5">
                 <MediaTagIcon type="event" />
                 {course.program.shortLabel || course.program.title}
@@ -49,11 +51,12 @@ export function UpcomingCourses({
                 <span>{course.locationShort}</span>
               </div>
             </div>
-            <span className="text-2xl">{course.title}</span>
+            <span className="text-2xl leading-tight">{course.title}</span>
             {course.heroImage?.asset && (
               <SanityImage
                 image={course.heroImage}
-                className="w-full aspect-[635/423] border object-cover"
+                cropTo={[1270, 846]}
+                className="w-full aspect-[635/423] border object-cover md:max-h-[423px]"
               />
             )}
           </Link>

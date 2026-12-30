@@ -30,7 +30,7 @@ export function EducationHeader({
         <a
           key={id}
           href={`#${id}`}
-          className="relative bg-ch-lite border border-ch-midnite rounded-tr-[10px] rounded-bl-[10px] px-2.5 py-[5px] text-xl leading-[1.2] text-center md:min-w-[156px] hover:bg-ch-bb lg:not-first:before:absolute lg:not-first:before:top-1/2 lg:not-first:before:-left-[17px] lg:not-first:before:w-4 lg:not-first:before:border-t"
+          className="relative bg-ch-lite border border-ch-midnite rounded-tr-[10px] rounded-bl-[10px] px-[9px] py-[5px] text-xl leading-[23px] text-center md:min-w-[156px] hover:bg-ch-bb lg:not-first:before:absolute lg:not-first:before:top-1/2 lg:not-first:before:-left-[17px] lg:not-first:before:w-4 lg:not-first:before:border-t"
         >
           {label}
         </a>
@@ -43,7 +43,7 @@ export function EducationHeader({
         ref={top}
         className="mx-6 md:mx-16 flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-20 pt-8 pb-8 lg:pb-11 border-b border-black"
       >
-        <div className="flex flex-col gap-8 lg:gap-[51px] items-start">
+        <div className="flex flex-col gap-8 lg:gap-[51px] items-start lg:pl-0.5">
           <h1 className="text-[40px] leading-tight font-bold">{heading}</h1>
           {jumps}
         </div>

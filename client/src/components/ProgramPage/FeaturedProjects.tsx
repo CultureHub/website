@@ -13,17 +13,34 @@ type FeaturedProject = NonNullable<
 interface FeaturedProjectsProps {
   title: string;
   projects: FeaturedProject[];
+  education?: boolean;
 }
 
 export default function FeaturedProjects({
   title,
   projects,
+  education = false,
 }: FeaturedProjectsProps) {
   return (
-    <section id="projects" className="px-6 md:px-16 pb-6 md:pb-9">
-      <SectionHeading title={title} className="mb-9" borderTop={false} />
+    <section
+      id="projects"
+      className={`px-6 md:px-16 pb-6 ${education ? "md:pb-[61px]" : "md:pb-9"}`}
+    >
+      {education ? (
+        <h3 className="text-2xl leading-7 font-thin border-y py-6 mb-[21px]">
+          {title}
+        </h3>
+      ) : (
+        <SectionHeading title={title} className="mb-9" borderTop={false} />
+      )}
 
-      <div className="hidden md:block">
+      <div
+        className={
+          education
+            ? "hidden md:block [&_button:first-child]:left-[26px] [&_button:last-child]:right-[26px] [&_button]:-translate-y-[69px] [&_button_img]:w-[19px]"
+            : "hidden md:block"
+        }
+      >
         <Carousel>
           {projects.map((p) => {
             const artistNames = getProjectPeopleOrNull(p);
@@ -31,10 +48,11 @@ export default function FeaturedProjects({
               <Link
                 key={p._id}
                 href={`/projects/${p.slug.current}`}
-                className="flex flex-col gap-4.5"
+                className={`flex flex-col ${education ? "gap-8" : "gap-4.5"}`}
               >
                 <SanityImage
                   image={p.heroImage}
+                  cropTo={education ? [1270, 846] : undefined}
                   className="w-full h-[423px] object-cover border border-ch-midnite"
                 />
                 <div className="flex justify-between items-center">
@@ -52,7 +70,10 @@ export default function FeaturedProjects({
       </div>
 
       <div className="md:hidden">
-        <MobileProjectsCarousel projects={projects} />
+        <MobileProjectsCarousel
+          projects={projects}
+          cropTo={education ? [1000, 1200] : undefined}
+        />
       </div>
     </section>
   );

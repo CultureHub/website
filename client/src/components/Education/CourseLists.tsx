@@ -55,11 +55,11 @@ export function TelematicCourse({
   item: EducationData["seoulArts"]["telematicCourses"][number];
 }) {
   return (
-    <div className="grid md:grid-cols-[25%_1fr] items-center gap-y-3 min-h-[180px] px-3 py-5">
+    <div className="grid md:grid-cols-[26%_1fr] items-center gap-y-3 pl-2.5 pr-6 py-6">
       <span className="font-brook text-xl uppercase leading-tight">
         {item.term} <span className="md:block">{item.years}</span>
       </span>
-      <div className="text-2xl font-thin leading-tight flex flex-col gap-2">
+      <div className="text-2xl font-thin leading-tight flex flex-col gap-2.5 [&>p:last-child]:leading-[29px]">
         <p className="font-bold">{item.title}</p>
         <p>{item.cities}</p>
         {item.partner && <p>{item.partner}</p>}
@@ -72,9 +72,9 @@ export function TelematicCourse({
 type Listing = EducationData["higherEducation"]["courses"][number];
 export function ListingRow({ item }: { item: Listing }) {
   return (
-    <div className="md:px-6 py-4 min-h-[100px] text-2xl leading-tight text-black">
+    <div className="md:pl-6 md:pr-2 py-4 min-h-[100px] text-2xl leading-tight text-black">
       <p className="font-bold">{item.title}</p>
-      <p className="font-thin mt-2">{item.credit}</p>
+      <p className="font-thin mt-2 tracking-[-0.02em]">{item.credit}</p>
     </div>
   );
 }

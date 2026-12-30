@@ -61,12 +61,12 @@ export function PillarGallery({ pillars }: { pillars: Pillar[] }) {
             onClick={() => setSelected(_key)}
             onFocus={() => setSelected(_key)}
           >
-            <SanityImage image={image} cropTo={[1440, 960]} />
+            <SanityImage image={image} maxWidth={1440} />
           </button>
         ))}
       </div>
       <p className="flex items-center justify-center gap-5 text-2xl font-bold tracking-[-0.03em]">
-        <span className="font-brook font-normal text-[32px] [font-feature-settings:'ss03']">
+        <span className="font-brook font-normal text-[32px] leading-[38px] [font-feature-settings:'ss03']">
           {pillars.indexOf(active) + 1}
         </span>
         {active.label}

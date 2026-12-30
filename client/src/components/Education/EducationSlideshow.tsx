@@ -77,7 +77,7 @@ export function EducationSlideshow({
           cropTo={[2636, 1318]}
           className="aspect-[2/1] w-full object-cover"
         />
-        <figcaption className="mt-6 px-4 text-xs italic text-[#b4b4b4]">
+        <figcaption className="mt-6 px-4 text-xs leading-[14px] italic text-[#b4b4b4]">
           {slide.caption}
           {slide.image.credits && ` ${slide.image.credits}`}
         </figcaption>
@@ -96,7 +96,7 @@ export function EducationSlideshow({
                 key={item._key}
                 aria-label={`Slide ${i + 1}`}
                 aria-current={current === i}
-                className={`cursor-pointer min-w-9 md:min-w-7 min-h-8 ${current === i ? "[font-feature-settings:'ss03']" : "[font-feature-settings:'ss02']"}`}
+                className={`cursor-pointer min-w-9 md:min-w-7 min-h-10 md:min-h-[29px] ${current === i ? "[font-feature-settings:'ss03']" : "[font-feature-settings:'ss02']"}`}
                 onClick={() => setIndex(i)}
               >
                 {i + 1}
