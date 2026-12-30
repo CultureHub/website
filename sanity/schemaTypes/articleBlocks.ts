@@ -89,6 +89,21 @@ export const articleTextType = defineType({
   },
 })
 
+export const articleHeadingType = defineType({
+  name: 'articleHeading',
+  title: 'Heading',
+  type: 'object',
+  fields: [
+    defineField({
+      title: 'Heading',
+      name: 'text',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+  ],
+  preview: {select: {title: 'text'}},
+})
+
 export const pullQuoteType = defineType({
   name: 'pullQuote',
   title: 'Pull Quote',
@@ -203,6 +218,7 @@ export const imageTextType = defineType({
 
 export const articleBlockTypes = [
   articleTextType,
+  articleHeadingType,
   pullQuoteType,
   articleImageType,
   imagePairType,

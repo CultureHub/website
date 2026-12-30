@@ -59,7 +59,8 @@
   top: 0;
   width: 4px;
   height: 164px;
-  background: #ccf1ff;
+  background: var(--color-ch-teal);
+  outline: 1px solid var(--color-ch-midnite);
   box-shadow: 0 0 10px #f2fbfd;
   pointer-events: none;
   z-index: 2;
@@ -116,6 +117,7 @@
   min-width: 0;
 }
 .titleGroup h2 {
+  color: #fff;
   font-family: var(--font-milling);
   font-size: 40px;
   font-weight: 800;

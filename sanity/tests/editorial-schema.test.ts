@@ -105,6 +105,17 @@ test('feature validation checks the referenced content instead of trusting mode 
   )
 })
 
+test('a quote replaces the opening text requirement only for published text previews', async () => {
+  const validate = customValidator(featuredArticleType.validation)
+  const entry = {article: {_ref: 'a'}, previewMode: 'text', previewQuote: 'A selected quote.'}
+  assert.equal(await validate(entry, context({})), true)
+  assert.notEqual(await validate(entry, context(null)), true)
+  assert.notEqual(await validate({...entry, previewQuote: ' '}, context({})), true)
+  assert.notEqual(await validate({...entry, previewMode: 'image'}, context({})), true)
+  const field = featuredArticleType.fields.find((f) => f.name === 'previewWordCount')!
+  assert.equal(await customValidator(field.validation)(undefined, context(null, entry)), true)
+})
+
 test('article type remains optional for existing articles', () => {
   const field = articleType.fields.find((f) => f.name === 'articleType')!
   assert.ok(field)

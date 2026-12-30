@@ -21,9 +21,9 @@ export function getReadPage() {
     defineQuery(`*[_type == "readPage" && _id == "readPage"][0]{
     heading, articleIndexTitle,
     featuredArticles[]{
-      _key, previewMode, previewWordCount,
+      _key, previewMode, previewQuote, previewWordCount,
       article->{
-        _id, title, "slug": slug.current, publishDate, articleType, byline,
+        _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,
         "authorName": author.name,
         heroImage { asset, hotspot, crop, alt, credits },
         content[_type in ["articleText", "imageText"]]{_type, text}
@@ -42,7 +42,7 @@ export function getArticleIndex(excludedIds: string[]) {
     _type == "article" && defined(slug.current) && slug.current != "" &&
     defined(title) && defined(publishDate) && !(_id in $excludedIds)
   ] | order(publishDate desc, _id asc){
-    _id, title, "slug": slug.current, publishDate, articleType, byline,
+    _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,
     "authorName": author.name,
     heroImage { asset, hotspot, crop, alt, credits }
   }`);
@@ -609,6 +609,7 @@ export async function getArticleBySlug(slug: string) {
         _key,
         _type,
         _type == "articleText" => { align, style, text },
+        _type == "articleHeading" => { text },
         _type == "pullQuote" => { text, size },
         _type == "articleImage" => {
           layout,

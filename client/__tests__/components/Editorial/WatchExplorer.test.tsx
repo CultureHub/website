@@ -36,6 +36,27 @@ it("renders exactly one accessible selector per real video and selects/steps wit
     screen.getByRole("heading", { name: "Shared spaces" }),
   ).toBeInTheDocument();
 });
+it("shuffles to another video without resuming automatic selection", () => {
+  render(<WatchExplorer videos={watchVideos} />);
+  fireEvent.click(
+    screen.getByRole("button", { name: "Pause automatic selection" }),
+  );
+  const shuffle = screen.getByRole("button", { name: "Shuffle videos" });
+  const random = jest.spyOn(Math, "random").mockReturnValue(0.99);
+  fireEvent.click(shuffle);
+  expect(
+    screen.getByRole("heading", { name: "Shared spaces" }),
+  ).toBeInTheDocument();
+  random.mockReturnValue(0);
+  fireEvent.click(shuffle);
+  expect(
+    screen.getByRole("heading", { name: "Chao Bing" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("button", { name: "Resume automatic selection" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(document.querySelector("iframe")).toBeNull();
+});
 it("mounts playback only on activation, freezes the chosen video, then tears it down", () => {
   const { rerender, unmount } = render(<WatchExplorer videos={watchVideos} />);
   fireEvent.click(screen.getByRole("button", { name: "Play Chao Bing" }));
@@ -97,6 +118,9 @@ it("keeps zero/one-video pages honest without automatic-motion controls", () => 
   ).toBeInTheDocument();
   expect(
     screen.queryByRole("button", { name: "Next video" }),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: "Shuffle videos" }),
   ).not.toBeInTheDocument();
 });
 

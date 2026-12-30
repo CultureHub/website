@@ -1465,6 +1465,29 @@
     }
   },
   {
+    "name": "articleHeading",
+    "type": "type",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "articleHeading"
+          }
+        },
+        "text": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": false
+        }
+      }
+    }
+  },
+  {
     "name": "articleText",
     "type": "type",
     "value": {
@@ -2099,6 +2122,13 @@
           },
           "optional": false
         },
+        "previewQuote": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
         "previewWordCount": {
           "type": "objectAttribute",
           "value": {
@@ -2335,6 +2365,23 @@
         },
         "optional": true
       },
+      "hoverOrientation": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "landscape"
+            },
+            {
+              "type": "string",
+              "value": "portrait"
+            }
+          ]
+        },
+        "optional": true
+      },
       "content": {
         "type": "objectAttribute",
         "value": {
@@ -2355,6 +2402,21 @@
                 "rest": {
                   "type": "inline",
                   "name": "articleText"
+                }
+              },
+              {
+                "type": "object",
+                "attributes": {
+                  "_key": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "rest": {
+                  "type": "inline",
+                  "name": "articleHeading"
                 }
               },
               {

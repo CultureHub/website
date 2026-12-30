@@ -8,7 +8,11 @@ import {
   type PreviewSource,
 } from '../../shared/editorial/content'
 
-type FeaturedEntry = FeatureReference & {previewMode?: 'image' | 'text'}
+type FeaturedEntry = FeatureReference & {previewMode?: 'image' | 'text'; previewQuote?: string}
+
+function usesOpeningText(entry?: FeaturedEntry) {
+  return entry?.previewMode === 'text' && !entry.previewQuote?.trim()
+}
 
 export const featuredArticleType = defineType({
   name: 'featuredArticle',
@@ -30,22 +34,32 @@ export const featuredArticleType = defineType({
       options: {
         layout: 'radio',
         list: [
-          {title: 'Opening text', value: 'text'},
+          {title: 'Text', value: 'text'},
           {title: 'Hero image', value: 'image'},
         ],
       },
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'previewQuote',
+      title: 'Preview Quote',
+      type: 'text',
+      rows: 4,
+      description:
+        'Enter the quote to show on hover or focus. Leave blank to use the article opening.',
+      hidden: ({parent}) => parent?.previewMode !== 'text',
+    }),
+    defineField({
       name: 'previewWordCount',
       title: 'Preview Word Count',
       type: 'number',
       initialValue: 80,
-      description: 'Prepare the first 10–150 words for hover/focus. Cards ellipsize to fit; the full excerpt remains available to assistive technology.',
-      hidden: ({parent}) => parent?.previewMode !== 'text',
+      description:
+        'Prepare the first 10–150 words for hover/focus. Cards ellipsize to fit; the full excerpt remains available to assistive technology.',
+      hidden: ({parent}) => !usesOpeningText(parent),
       validation: (rule) =>
         rule.custom((value, {parent}) => {
-          if ((parent as FeaturedEntry | undefined)?.previewMode !== 'text') return true
+          if (!usesOpeningText(parent as FeaturedEntry | undefined)) return true
           return typeof value === 'number' && Number.isInteger(value) && value >= 10 && value <= 150
             ? true
             : 'Choose a whole number from 10 to 150 words.'
@@ -69,6 +83,7 @@ export const featuredArticleType = defineType({
             {perspective: 'published'},
           )
         if (!source) return 'Publish this article before featuring it.'
+        if (value.previewMode === 'text' && value.previewQuote?.trim()) return true
         const valid = validatePreviewSource(value.previewMode, source)
         return valid === true ? true : `${valid} Publish the article changes before featuring it.`
       } catch {
@@ -76,10 +91,15 @@ export const featuredArticleType = defineType({
       }
     }),
   preview: {
-    select: {title: 'article.title', mode: 'previewMode', media: 'article.heroImage'},
-    prepare: ({title, mode, media}) => ({
+    select: {
+      title: 'article.title',
+      mode: 'previewMode',
+      quote: 'previewQuote',
+      media: 'article.heroImage',
+    },
+    prepare: ({title, mode, quote, media}) => ({
       title: title || 'Select an article',
-      subtitle: mode === 'image' ? 'Hero image preview' : 'Opening text preview',
+      subtitle: mode === 'image' ? 'Hero image preview' : quote?.trim() || 'Opening text preview',
       media,
     }),
   },

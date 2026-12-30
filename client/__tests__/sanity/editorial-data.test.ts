@@ -49,6 +49,36 @@ const feature = (id: string) => ({
 describe("published Read assembly", () => {
   beforeEach(() => fetch.mockReset());
 
+  it("uses the editor's quote verbatim and falls back to opening text for blank quotes", async () => {
+    fetch
+      .mockResolvedValueOnce({
+        featuredArticles: [
+          { ...feature("a"), previewQuote: "  An excerpt from the end.  " },
+          { ...feature("b"), previewQuote: "  " },
+        ],
+      })
+      .mockResolvedValueOnce([]);
+    const data = await getReadData();
+    expect(data.featured.map((item) => item.previewText)).toEqual([
+      "An excerpt from the end.",
+      "Why? Because art matters.",
+    ]);
+  });
+
+  it("keeps portrait previews opt-in for existing articles", async () => {
+    fetch
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce([
+        article("a"),
+        { ...article("b"), hoverOrientation: "portrait" },
+      ]);
+    const data = await getReadData();
+    expect(data.articles.map((item) => item.hoverOrientation)).toEqual([
+      "landscape",
+      "portrait",
+    ]);
+  });
+
   it("excludes only usable rendered features and never sends their raw bodies to the client", async () => {
     fetch
       .mockResolvedValueOnce({

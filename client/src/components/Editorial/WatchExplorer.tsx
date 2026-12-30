@@ -187,6 +187,28 @@ export default function WatchExplorer({ videos }: { videos: VideoItem[] }) {
                 >
                   →
                 </button>
+                <button
+                  type="button"
+                  aria-label="Shuffle videos"
+                  title="Shuffle videos"
+                  onClick={() =>
+                    clock.step(1 + Math.floor(Math.random() * (count - 1)))
+                  }
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.3 5-3.2M14 9.2C15.5 7.3 17 6 19 6h2m-3-3 3 3-3 3" />
+                  </svg>
+                </button>
               </div>
             )}
           </div>

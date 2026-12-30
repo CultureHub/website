@@ -219,6 +219,11 @@ export type PullQuote = {
   size?: "standard" | "large";
 };
 
+export type ArticleHeading = {
+  _type: "articleHeading";
+  text: string;
+};
+
 export type ArticleText = {
   _type: "articleText";
   align?: "left" | "right" | "center";
@@ -325,6 +330,7 @@ export type FeaturedArticle = {
   _type: "featuredArticle";
   article: ArticleReference;
   previewMode: "text" | "image";
+  previewQuote?: string;
   previewWordCount?: number;
 };
 
@@ -364,10 +370,14 @@ export type Article = {
     credits?: string;
     _type: "image";
   };
+  hoverOrientation?: "landscape" | "portrait";
   content?: Array<
     | ({
         _key: string;
       } & ArticleText)
+    | ({
+        _key: string;
+      } & ArticleHeading)
     | ({
         _key: string;
       } & PullQuote)
@@ -1390,6 +1400,7 @@ export type AllSanitySchemaTypes =
   | ImagePair
   | ArticleImage
   | PullQuote
+  | ArticleHeading
   | ArticleText
   | VideoReference
   | WatchPage
@@ -1446,13 +1457,14 @@ export type GetWatchPageQueryResult = {
 
 // Source: ../client/src/sanity/queries.ts
 // Variable: getReadPageQuery
-// Query: *[_type == "readPage" && _id == "readPage"][0]{    heading, articleIndexTitle,    featuredArticles[]{      _key, previewMode, previewWordCount,      article->{        _id, title, "slug": slug.current, publishDate, articleType, byline,        "authorName": author.name,        heroImage { asset, hotspot, crop, alt, credits },        content[_type in ["articleText", "imageText"]]{_type, text}      }    }  }
+// Query: *[_type == "readPage" && _id == "readPage"][0]{    heading, articleIndexTitle,    featuredArticles[]{      _key, previewMode, previewQuote, previewWordCount,      article->{        _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,        "authorName": author.name,        heroImage { asset, hotspot, crop, alt, credits },        content[_type in ["articleText", "imageText"]]{_type, text}      }    }  }
 export type GetReadPageQueryResult = {
   heading: string | null;
   articleIndexTitle: string | null;
   featuredArticles: Array<{
     _key: string;
     previewMode: "image" | "text";
+    previewQuote: string | null;
     previewWordCount: number | null;
     article: {
       _id: string;
@@ -1461,6 +1473,7 @@ export type GetReadPageQueryResult = {
       publishDate: string;
       articleType: "interview" | "reflection" | "review" | null;
       byline: string | null;
+      hoverOrientation: "landscape" | "portrait" | null;
       authorName: string | null;
       heroImage: {
         asset: SanityImageAssetReference | null;
@@ -1545,7 +1558,7 @@ export type GetReadPageQueryResult = {
 
 // Source: ../client/src/sanity/queries.ts
 // Variable: getArticleIndexQuery
-// Query: *[    _type == "article" && defined(slug.current) && slug.current != "" &&    defined(title) && defined(publishDate) && !(_id in $excludedIds)  ] | order(publishDate desc, _id asc){    _id, title, "slug": slug.current, publishDate, articleType, byline,    "authorName": author.name,    heroImage { asset, hotspot, crop, alt, credits }  }
+// Query: *[    _type == "article" && defined(slug.current) && slug.current != "" &&    defined(title) && defined(publishDate) && !(_id in $excludedIds)  ] | order(publishDate desc, _id asc){    _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,    "authorName": author.name,    heroImage { asset, hotspot, crop, alt, credits }  }
 export type GetArticleIndexQueryResult = Array<{
   _id: string;
   title: string;
@@ -1553,6 +1566,7 @@ export type GetArticleIndexQueryResult = Array<{
   publishDate: string;
   articleType: "interview" | "reflection" | "review" | null;
   byline: string | null;
+  hoverOrientation: "landscape" | "portrait" | null;
   authorName: string | null;
   heroImage: {
     asset: SanityImageAssetReference | null;
@@ -3467,7 +3481,7 @@ export type GetFestivalBySlugQueryResult = {
 
 // Source: ../client/src/sanity/queries.ts
 // Variable: getArticleBySlugQuery
-// Query: *[_type == "article" && slug.current == $slug][0]{      _id,      title,      "slug": slug.current,      publishDate,      deck,      byline,      heroImage { asset, hotspot, crop, alt, credits },      content[]{        _key,        _type,        _type == "articleText" => { align, style, text },        _type == "pullQuote" => { text, size },        _type == "articleImage" => {          layout,          image { asset, hotspot, crop, alt, credits }        },        _type == "imagePair" => {          image1 { asset, hotspot, crop, alt, credits },          image2 { asset, hotspot, crop, alt, credits }        },        _type == "imageText" => {          imagePosition,          image { asset, hotspot, crop, alt, credits },          text        }      },      author {        name,        website,        photo { asset, hotspot, crop, alt },        bio,        note      },      readMore[defined(@->slug.current)]->{        _id,        title,        "slug": slug.current,        publishDate,        "authorName": author.name,        heroImage { asset, hotspot, crop, alt }      }    }
+// Query: *[_type == "article" && slug.current == $slug][0]{      _id,      title,      "slug": slug.current,      publishDate,      deck,      byline,      heroImage { asset, hotspot, crop, alt, credits },      content[]{        _key,        _type,        _type == "articleText" => { align, style, text },        _type == "articleHeading" => { text },        _type == "pullQuote" => { text, size },        _type == "articleImage" => {          layout,          image { asset, hotspot, crop, alt, credits }        },        _type == "imagePair" => {          image1 { asset, hotspot, crop, alt, credits },          image2 { asset, hotspot, crop, alt, credits }        },        _type == "imageText" => {          imagePosition,          image { asset, hotspot, crop, alt, credits },          text        }      },      author {        name,        website,        photo { asset, hotspot, crop, alt },        bio,        note      },      readMore[defined(@->slug.current)]->{        _id,        title,        "slug": slug.current,        publishDate,        "authorName": author.name,        heroImage { asset, hotspot, crop, alt }      }    }
 export type GetArticleBySlugQueryResult = {
   _id: string;
   title: string;
@@ -3483,6 +3497,11 @@ export type GetArticleBySlugQueryResult = {
     credits: string | null;
   } | null;
   content: Array<
+    | {
+        _key: string;
+        _type: "articleHeading";
+        text: string;
+      }
     | {
         _key: string;
         _type: "articleImage";
@@ -3666,8 +3685,8 @@ import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '*[_type == "watchPage" && _id == "watchPage"][0]{\n    heading, videos[]->{_id, title, youtubeId, description, durationSeconds,\n      thumbnail{asset, hotspot, crop, alt, credits}}\n  }': GetWatchPageQueryResult;
-    '*[_type == "readPage" && _id == "readPage"][0]{\n    heading, articleIndexTitle,\n    featuredArticles[]{\n      _key, previewMode, previewWordCount,\n      article->{\n        _id, title, "slug": slug.current, publishDate, articleType, byline,\n        "authorName": author.name,\n        heroImage { asset, hotspot, crop, alt, credits },\n        content[_type in ["articleText", "imageText"]]{_type, text}\n      }\n    }\n  }': GetReadPageQueryResult;
-    '*[\n    _type == "article" && defined(slug.current) && slug.current != "" &&\n    defined(title) && defined(publishDate) && !(_id in $excludedIds)\n  ] | order(publishDate desc, _id asc){\n    _id, title, "slug": slug.current, publishDate, articleType, byline,\n    "authorName": author.name,\n    heroImage { asset, hotspot, crop, alt, credits }\n  }': GetArticleIndexQueryResult;
+    '*[_type == "readPage" && _id == "readPage"][0]{\n    heading, articleIndexTitle,\n    featuredArticles[]{\n      _key, previewMode, previewQuote, previewWordCount,\n      article->{\n        _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,\n        "authorName": author.name,\n        heroImage { asset, hotspot, crop, alt, credits },\n        content[_type in ["articleText", "imageText"]]{_type, text}\n      }\n    }\n  }': GetReadPageQueryResult;
+    '*[\n    _type == "article" && defined(slug.current) && slug.current != "" &&\n    defined(title) && defined(publishDate) && !(_id in $excludedIds)\n  ] | order(publishDate desc, _id asc){\n    _id, title, "slug": slug.current, publishDate, articleType, byline, hoverOrientation,\n    "authorName": author.name,\n    heroImage { asset, hotspot, crop, alt, credits }\n  }': GetArticleIndexQueryResult;
     '*[_type == "artist" && slug.current == $slug]{\n    ...,\n    "program": program->{ _id, title, slug, shortLabel },\n    projects[]->{\n      ...\n    }\n  }[0]': GetArtistsBySlugQueryResult;
     '*[_type == "project" && slug.current == $slug][0]{\n      ...,\n      "program": program->{ _id, title, slug, shortLabel, displayTitle },\n      related[]->{\n        _id,\n        _type,\n        "slug": slug.current,\n        "image": select(\n          _type == "project" => heroImage,\n          _type == "artist" => image,\n        ),\n        "title": select(\n          _type == "project" => title,\n          _type == "artist" => name,\n        ),\n      },\n    }': GetProjectBySlugQueryResult;
     '*[_type == "artAndTechnologyPage"][0]{\n      heading,\n      introText,\n      featuredPrograms[]->{\n        ...\n      }\n    }': GetArtAndTechnologyPageQueryResult;
@@ -3687,6 +3706,6 @@ declare module "@sanity/client" {
     '*[\n      _type == "event"\n      && defined(slug.current)\n      && count(dateTimes) > 0\n      && dateTimes[-1].end < $now\n    ] | order(dateTimes[0].start desc)\n      {\n  _id,\n  title,\n  "slug": slug.current,\n  dateTimes,\n  location,\n  locationShort,\n  timezoneLabel,\n  description,\n  links,\n  "program": program->{\n    _id, title, slug, shortLabel, displayTitle, accentColor\n  },\n  heroImage {\n    asset,\n    hotspot,\n    crop,\n    alt\n  }\n}': GetPastEventsQueryResult;
     '*[_type == "program" && slug.current == $programSlug][0]{\n      ...,\n      "currentFestival": currentFestival->{\n        _id, title, year, "slug": slug.current, summary, locationSummary,\n        dateLines,\n        heroImage { asset, hotspot, crop, alt, credits },\n        links[] { _key, label, shortLabel, url },\n        locations[] { name, kind, dateLabel }\n      },\n      "archive": *[_type == "festival"\n        && program._ref == ^._id\n        && _id != ^.currentFestival._ref\n      ] | order(year desc) {\n        _id, title, year, "slug": slug.current, summary, locationSummary,\n        dateLines,\n        heroImage { asset, hotspot, crop, alt, credits },\n        links[] { _key, label, shortLabel, url },\n        locations[] { name, kind, dateLabel }\n      }\n    }': GetRefestPageQueryResult;
     '*[\n      _type == "festival"\n      && slug.current == $slug\n      && program->slug.current == $programSlug\n    ][0]{\n      _id, title, year, "slug": slug.current, summary, about,\n      startDate, endDate, locationSummary,\n      heroImage { asset, hotspot, crop, alt, credits },\n      logo { asset, hotspot, crop, alt, credits },\n      links[] { _key, label, shortLabel, url },\n      locations[] {\n        _key, name, kind, colorVariant, dateLabel, venueName, address, details,\n        links[] { _key, label, shortLabel, url },\n        participatingArtists,\n        schedule {\n          days[] {\n            _key, dateLabel,\n            items[] { _key, time, description, links[] { _key, label, shortLabel, url } }\n          }\n        },\n        featuredArtworks[] {\n          _key, title, artist, description, link,\n          image { asset, hotspot, crop, alt, credits }\n        }\n      },\n      videos[] { _key, title, artist, url, thumbnail { asset, hotspot, crop, alt, credits } },\n      partnerGroups[] { _key, title, names },\n      "program": program->{ _id, title, "slug": slug.current, shortLabel, accentColor }\n    }': GetFestivalBySlugQueryResult;
-    '*[_type == "article" && slug.current == $slug][0]{\n      _id,\n      title,\n      "slug": slug.current,\n      publishDate,\n      deck,\n      byline,\n      heroImage { asset, hotspot, crop, alt, credits },\n      content[]{\n        _key,\n        _type,\n        _type == "articleText" => { align, style, text },\n        _type == "pullQuote" => { text, size },\n        _type == "articleImage" => {\n          layout,\n          image { asset, hotspot, crop, alt, credits }\n        },\n        _type == "imagePair" => {\n          image1 { asset, hotspot, crop, alt, credits },\n          image2 { asset, hotspot, crop, alt, credits }\n        },\n        _type == "imageText" => {\n          imagePosition,\n          image { asset, hotspot, crop, alt, credits },\n          text\n        }\n      },\n      author {\n        name,\n        website,\n        photo { asset, hotspot, crop, alt },\n        bio,\n        note\n      },\n      readMore[defined(@->slug.current)]->{\n        _id,\n        title,\n        "slug": slug.current,\n        publishDate,\n        "authorName": author.name,\n        heroImage { asset, hotspot, crop, alt }\n      }\n    }': GetArticleBySlugQueryResult;
+    '*[_type == "article" && slug.current == $slug][0]{\n      _id,\n      title,\n      "slug": slug.current,\n      publishDate,\n      deck,\n      byline,\n      heroImage { asset, hotspot, crop, alt, credits },\n      content[]{\n        _key,\n        _type,\n        _type == "articleText" => { align, style, text },\n        _type == "articleHeading" => { text },\n        _type == "pullQuote" => { text, size },\n        _type == "articleImage" => {\n          layout,\n          image { asset, hotspot, crop, alt, credits }\n        },\n        _type == "imagePair" => {\n          image1 { asset, hotspot, crop, alt, credits },\n          image2 { asset, hotspot, crop, alt, credits }\n        },\n        _type == "imageText" => {\n          imagePosition,\n          image { asset, hotspot, crop, alt, credits },\n          text\n        }\n      },\n      author {\n        name,\n        website,\n        photo { asset, hotspot, crop, alt },\n        bio,\n        note\n      },\n      readMore[defined(@->slug.current)]->{\n        _id,\n        title,\n        "slug": slug.current,\n        publishDate,\n        "authorName": author.name,\n        heroImage { asset, hotspot, crop, alt }\n      }\n    }': GetArticleBySlugQueryResult;
   }
 }

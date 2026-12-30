@@ -13,6 +13,7 @@ export type ArticleSummary = {
   authorName: string | null;
   articleType: string | null;
   heroImage: EditorialImage | null;
+  hoverOrientation: "landscape" | "portrait";
 };
 
 export type FeaturedArticle = ArticleSummary & {

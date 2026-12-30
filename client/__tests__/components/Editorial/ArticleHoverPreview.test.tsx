@@ -110,6 +110,28 @@ it("shows a smaller image with its rotated left edge 24px to the right of the cu
   expect(rotatedLeft).toBeCloseTo(224, 5);
 });
 
+it("fits a portrait preview inside a short viewport", () => {
+  const originalHeight = window.innerHeight;
+  window.innerHeight = 320;
+  try {
+    render(
+      <ArticleHoverPreview
+        article={makeArticle({ heroImage: hero, hoverOrientation: "portrait" })}
+        anchor={{ top: 280, height: 89 }}
+        cursorXRef={{ current: 200 }}
+      />,
+    );
+    const preview = document.querySelector<HTMLElement>(
+      "[data-article-preview]",
+    )!;
+    const height = parseFloat(preview.style.height);
+    expect(height).toBeGreaterThan(parseFloat(preview.style.width));
+    expect(parseFloat(preview.style.top) + height).toBeLessThanOrEqual(304);
+  } finally {
+    window.innerHeight = originalHeight;
+  }
+});
+
 it("keeps each Sanity ID's rotation stable across reordering and remounting", () => {
   const props = {
     anchor: { top: 300, height: 89 },

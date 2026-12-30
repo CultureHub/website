@@ -115,7 +115,11 @@ export default function FilterMenu<Key extends string = string>({
 
   if (layout === "editorial") {
     return (
-      <div ref={filterBarRef} data-layout="editorial" className="px-6 md:px-16">
+      <div
+        ref={filterBarRef}
+        data-layout="editorial"
+        className="sticky top-[61px] z-40 bg-ch-lite px-6 md:px-16"
+      >
         <h2 className="mb-8 font-milling text-2xl font-thin">{title}</h2>
         <div className="border border-ch-midnite">
           <div className="flex border-b border-ch-midnite">

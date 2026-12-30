@@ -70,6 +70,8 @@ function summary(
       ? (typeNames[source.articleType] ?? source.articleType)
       : null,
     heroImage: source.heroImage?.asset?._ref ? source.heroImage : null,
+    hoverOrientation:
+      source.hoverOrientation === "portrait" ? "portrait" : "landscape",
   };
 }
 
@@ -94,7 +96,9 @@ export async function getReadData(): Promise<ReadData> {
       ...article,
       _key: entry._key || article._id,
       previewMode: entry.previewMode === "image" ? "image" : "text",
-      previewText: truncateWords(openingText(entry.article?.content), limit),
+      previewText:
+        entry.previewQuote?.trim() ||
+        truncateWords(openingText(entry.article?.content), limit),
     });
   }
   const records = await getArticleIndex([...selected]);

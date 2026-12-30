@@ -35,14 +35,25 @@ export default function ArticleHoverPreview({
         "(prefers-reduced-motion: reduce)",
       ).matches;
       const angle = reduced ? 0 : getArticleTilt(article._id);
-      const width = Math.max(0, Math.min(400, (window.innerWidth - 32) / 1.1));
-      const height = (width * 2) / 3;
-      // Clamp the rotated bounding box, not just the unrotated image.
+      // Fit the rotated bounding box inside both viewport edges.
+      const portrait = article.hoverOrientation === "portrait";
+      const w = portrait ? 2 : 3;
+      const h = portrait ? 3 : 2;
       const radians = (Math.abs(angle) * Math.PI) / 180;
-      const boundsWidth =
-        width * Math.cos(radians) + height * Math.sin(radians);
-      const boundsHeight =
-        height * Math.cos(radians) + width * Math.sin(radians);
+      const rotatedWidth = w * Math.cos(radians) + h * Math.sin(radians);
+      const rotatedHeight = h * Math.cos(radians) + w * Math.sin(radians);
+      const scale = Math.max(
+        0,
+        Math.min(
+          400 / 3,
+          (window.innerWidth - 32) / rotatedWidth,
+          (window.innerHeight - 32) / rotatedHeight,
+        ),
+      );
+      const width = w * scale;
+      const height = h * scale;
+      const boundsWidth = rotatedWidth * scale;
+      const boundsHeight = rotatedHeight * scale;
       const desiredLeft =
         cursorXRef.current === null || reduced
           ? (window.innerWidth - boundsWidth) / 2

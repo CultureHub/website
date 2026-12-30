@@ -66,7 +66,7 @@ export default function ArticleIndex({
         onClose={keepYearsVisible}
         showingLabel={`Showing: ${year} (${filtered.length})`}
         renderDesktopItems={() => (
-          <div className="flex flex-wrap">
+          <div className="flex max-h-[30svh] flex-wrap overflow-y-auto">
             {years.map((y) => (
               <button
                 key={y}

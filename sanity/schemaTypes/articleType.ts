@@ -53,11 +53,26 @@ export const articleType = defineType({
     }),
     defineField(imageField({title: 'Hero Image', name: 'heroImage'}, false)),
     defineField({
+      title: 'Article Index Hover Image',
+      name: 'hoverOrientation',
+      type: 'string',
+      description: 'Choose how the hero image is cropped in the Read index.',
+      initialValue: 'landscape',
+      options: {
+        layout: 'radio',
+        list: [
+          {title: 'Landscape (3:2)', value: 'landscape'},
+          {title: 'Portrait (2:3)', value: 'portrait'},
+        ],
+      },
+    }),
+    defineField({
       title: 'Content',
       name: 'content',
       type: 'array',
       of: [
         {type: 'articleText'},
+        {type: 'articleHeading'},
         {type: 'pullQuote'},
         {type: 'articleImage'},
         {type: 'imagePair'},

@@ -11,6 +11,7 @@ export function makeArticle(
     authorName: "Scribble",
     articleType: "Interview",
     heroImage: null,
+    hoverOrientation: "landscape",
     ...overrides,
   };
 }

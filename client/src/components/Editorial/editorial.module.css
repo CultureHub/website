@@ -160,7 +160,7 @@
 
 .hoverPreview {
   position: fixed;
-  z-index: 40;
+  z-index: 30;
   pointer-events: none;
   background: var(--color-ch-lite);
   overflow: hidden;
@@ -178,10 +178,14 @@
   overflow-wrap: anywhere;
 }
 
+.articleRow:hover,
+.articleRow:focus-visible {
+  background: var(--color-ch-read-lilac);
+}
+
 .articleRow:focus-visible {
   outline: 2px solid var(--color-ch-midnite);
   outline-offset: -3px;
-  background: var(--color-ch-read-lilac);
 }
 
 .articleRow:hover .rowTitle {

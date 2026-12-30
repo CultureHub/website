@@ -5,6 +5,54 @@ import type { GetArticleBySlugQueryResult } from "@/sanity/types";
 type Content = NonNullable<NonNullable<GetArticleBySlugQueryResult>["content"]>;
 
 describe("ArticleBody", () => {
+  it("renders a section heading in the title typeface", () => {
+    render(
+      <ArticleBody
+        content={[{ _key: "h", _type: "articleHeading", text: "Act II" }]}
+      />,
+    );
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Act II" }),
+    ).toHaveClass("font-milling");
+  });
+
+  it("keeps article link styling inside interview answers", () => {
+    const href = "https://example.org/report.pdf";
+    render(
+      <ArticleBody
+        content={[
+          {
+            _key: "interview",
+            _type: "articleText",
+            align: "left",
+            style: "body",
+            text: [
+              {
+                _key: "qa",
+                _type: "qa",
+                question: "Where is the report?",
+                answer: [
+                  {
+                    _key: "answer",
+                    _type: "block",
+                    style: "normal",
+                    markDefs: [{ _key: "ref", _type: "link", href }],
+                    children: [
+                      { _type: "span", _key: "s", marks: ["ref"], text: "PDF" },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ]}
+      />,
+    );
+    const link = screen.getByRole("link", { name: "PDF" });
+    expect(link).toHaveAttribute("href", href);
+    expect(link).toHaveClass("portable-text-link");
+  });
+
   it("renders an articleText block's portable text", () => {
     render(
       <ArticleBody
